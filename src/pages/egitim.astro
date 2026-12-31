@@ -1,4 +1,5 @@
 ---
+import Bas from '../components/Bas.astro';
 import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import Cagri from '../components/Cagri.astro';
@@ -7,7 +8,8 @@ import { SITE } from '../data/site.js';
 const schema = [{ '@type': 'Service', name: 'Platform operatör eğitimi (IPAF)', serviceType: 'Operatör eğitimi', provider: { '@id': `${SITE.url}/#firma` }, areaServed: 'Türkiye' }];
 ---
 <Sayfa title="IPAF ve Platform Operatör Eğitimi | ACR Platform" description="Personel yükseltici platform kullanacak ekipler için IPAF ve operatör eğitimi. Tarih ve katılımcı bilgisi için talep oluşturun." izler={[['Operatör eğitimi', '/egitim/']]} schema={schema}>
-  <div class="wrap sayfabas"><h1>Platform operatör eğitimi</h1><p>Kiraladığınız makineyi kullanacak ekibin eğitimli olması, iş güvenliğinin ilk şartıdır. Rent Rise, deneyimli operatörlere yönelik IPAF eğitimleri dahil operatör eğitimleri verir.</p></div>
+  <Bas baslik="Platform operatör eğitimi" dekupe="dikey-platform" alt="Dikey platformda operatör"><p>Kiraladığınız makineyi kullanacak ekibin eğitimli olması, iş güvenliğinin ilk şartıdır. Rent Rise, deneyimli operatörlere yönelik IPAF eğitimleri dahil operatör eğitimleri verir.</p>
+  </Bas>
   <div class="wrap sec iki" style="padding-top:0">
     <div>
       <h2>Uluslararası tanınırlık</h2>

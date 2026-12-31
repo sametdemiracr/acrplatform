@@ -1,4 +1,5 @@
 ---
+import Bas from '../components/Bas.astro';
 import Sayfa from '../layouts/Sayfa.astro';
 import { URUNLER, urunUrl } from '../data/urunler.js';
 import { BOLGELER } from '../data/bolgeler.js';
@@ -6,7 +7,8 @@ import { SITE } from '../data/site.js';
 const veri = Object.fromEntries(URUNLER.map((u) => [u.slug, [u.ad, u.h, urunUrl(u)]]));
 ---
 <Sayfa title="Platform Kiralama Teklifi Al | ACR Platform" description="Kiralık platform listenizi, ilinizi ve tarihlerinizi gönderin; size uygun makine için teklif hazırlayalım." izler={[['Teklif al', '/teklif/']]}>
-  <div class="wrap sayfabas"><h1>Kiralama teklifi</h1><p class="alt">Formu gönderebilir ya da aynı bilgileri tek dokunuşla WhatsApp’tan iletebilirsiniz.</p></div>
+  <Bas baslik="Kiralama teklifi" dekupe="eklemli-platform" alt="Eklemli platform"><p class="alt">Formu gönderebilir ya da aynı bilgileri tek dokunuşla WhatsApp’tan iletebilirsiniz.</p>
+  </Bas>
   <div class="wrap sec iki" style="padding-top:0">
     <div>
       <h2 style="font-size:1.4rem">Listeniz</h2>

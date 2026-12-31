@@ -1,11 +1,12 @@
 ---
+import Bas from '../components/Bas.astro';
 import Sayfa from '../layouts/Sayfa.astro';
 import { SUBELER, SITE, telLink } from '../data/site.js';
 ---
 <Sayfa title="İletişim ve Şubeler | ACR Platform" description={`Platform kiralama için bize ulaşın: ${SITE.tel}, ${SITE.eposta}. İstanbul, Ankara, İzmir, Bursa ve Adana şube adresleri.`} izler={[['İletişim', '/iletisim/']]}>
-  <div class="wrap sayfabas"><h1>İletişim</h1>
+  <Bas baslik="İletişim" dekupe="makasli-platform" alt="Makaslı platform">
     <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn amber" href="/teklif/">Teklif iste</a><a class="btn" href={`tel:${SITE.telHref}`}>{SITE.tel}</a><a class="btn" href={`https://wa.me/${SITE.wa}`} rel="noopener">WhatsApp</a></p>
-  </div>
+  </Bas>
   <div class="wrap sec kutular" style="padding-top:0">
     {SUBELER.map((s) => (
       <div class="kutu"><h2 style="font-size:1.2rem">{s.ad}</h2><p>{s.adres}, {s.il}</p><p><a href={telLink(s.tel)}><b>{s.tel}</b></a><br /><a href={`mailto:${s.eposta}`} style="overflow-wrap:anywhere">{s.eposta}</a></p>

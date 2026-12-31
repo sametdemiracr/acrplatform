@@ -1,0 +1,14 @@
+---
+// Sayfa başlığı: solda metin, sağda sahnelenmiş makine.
+import Dekupe from './Dekupe.astro';
+const { baslik, dekupe, alt, etiket } = Astro.props;
+---
+<header class="sayfabas">
+  <div class="wrap">
+    <div class="soz">
+      <h1>{baslik}</h1>
+      <slot />
+    </div>
+    {dekupe && <Dekupe ad={dekupe} alt={alt} etiket={etiket} oncelik />}
+  </div>
+</header>

@@ -1,4 +1,5 @@
 ---
+import Bas from '../components/Bas.astro';
 import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import Cagri from '../components/Cagri.astro';
@@ -7,7 +8,8 @@ import { SITE } from '../data/site.js';
 import { URUNLER } from '../data/urunler.js';
 ---
 <Sayfa title="Hakkımızda | ACR Platform – Rent Rise" description="ACR Platform ve Makina Kiralama A.Ş.: 2003’ten bu yana Rent Rise markasıyla personel yükseltici platform kiralama." izler={[['Hakkımızda', '/hakkimizda/']]}>
-  <div class="wrap sayfabas"><h1>Yüksekte çalışmanın kiralama ortağı</h1><p>{SITE.unvan}, Rent Rise markasıyla {SITE.kurulus} yılından bu yana personel yükseltici platform kiralama alanında uzmanlaşmıştır.</p></div>
+  <Bas baslik="Yüksekte çalışmanın kiralama ortağı" dekupe="teleskopik-platform" alt="Teleskopik platform"><p>{SITE.unvan}, Rent Rise markasıyla {SITE.kurulus} yılından bu yana personel yükseltici platform kiralama alanında uzmanlaşmıştır.</p>
+  </Bas>
   <div class="wrap"><Image src={foto} alt="Rent Rise Tuzla tesisi ve platform filosu" widths={[640, 1000, 1680]} sizes="(max-width:1280px) 100vw, 1240px" style="border-radius:10px;width:100%" loading="eager" /></div>
   <div class="wrap sec iki">
     <ul class="satirlar">

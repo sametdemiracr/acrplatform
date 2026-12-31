@@ -1,11 +1,13 @@
 ---
+import Bas from '../components/Bas.astro';
 import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import Cagri from '../components/Cagri.astro';
 import saha from '../assets/foto/saha.jpg';
 ---
 <Sayfa title="Platform Kiralama Hizmetleri: Kısa ve Uzun Dönem | ACR Platform" description="Kısa, orta ve uzun dönem platform kiralama, yerinde makine tespiti, servis ve bakım desteği, operatör eğitimi." izler={[['Hizmetler', '/hizmetler/']]}>
-  <div class="wrap sayfabas"><h1>Kiralama ve saha hizmetleri</h1><p class="alt">Makineyi göndermekle iş bitmez; seçimden iadeye kadar yanınızdayız.</p></div>
+  <Bas baslik="Kiralama ve saha hizmetleri" dekupe="arazi-makasli" alt="Kiralık arazi tipi makaslı platform"><p class="alt">Makineyi göndermekle iş bitmez; seçimden iadeye kadar yanınızdayız.</p>
+  </Bas>
   <div class="wrap sec iki" style="padding-top:0">
     <ul class="satirlar">
       <li><h2 style="font-size:1.3rem">Platform kiralama</h2><p>Her modeli kısa, orta veya uzun dönem kiralayabilirsiniz. Uzun dönem projelerde farklı model ihtiyacınız yurt dışından getirilerek karşılanabilir.</p></li>

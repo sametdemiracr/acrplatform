@@ -1,9 +1,11 @@
 ---
+import Dekupe from './Dekupe.astro';
 import { SITE } from '../data/site.js';
 ---
-<section class="sec koyu">
-  <div class="wrap bas" style="margin:0 auto">
-    <div><h2>Makineyi ve tarihi söyleyin, teklifi biz hazırlayalım.</h2><p class="alt" style="margin:12px 0 0">Model bilmiyorsanız yalnız yüksekliği ve işi yazmanız yeterli.</p></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn amber" href="/teklif/">Teklif iste</a><a class="btn" href={`tel:${SITE.telHref}`}>{SITE.tel}</a></div>
-  </div>
+<section class="cagri">
+  <div class="wrap"><div class="pano koyu">
+    <div class="soz"><h2>Makineyi ve tarihi söyleyin, teklifi biz hazırlayalım.</h2><p class="alt" style="margin:12px 0 0">Model bilmiyorsanız yalnız yüksekliği ve işi yazmanız yeterli.</p>
+    <div class="dugmeler"><a class="btn amber" href="/teklif/">Teklif iste</a><a class="btn" href={`tel:${SITE.telHref}`}>{SITE.tel}</a></div></div>
+    <Dekupe ad="teleskopik-platform" sizes="240px" />
+  </div></div>
 </section>

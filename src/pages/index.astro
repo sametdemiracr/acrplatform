@@ -5,15 +5,13 @@ import Sayfa from '../layouts/Sayfa.astro';
 import Kart from '../components/Kart.astro';
 import Sss from '../components/Sss.astro';
 import Cagri from '../components/Cagri.astro';
+import Dekupe from '../components/Dekupe.astro';
 import { KATEGORILER } from '../data/kategoriler.js';
 import { URUNLER } from '../data/urunler.js';
 import { BOLGELER } from '../data/bolgeler.js';
 import { SSS } from '../data/sss.js';
 import { YAZILAR } from '../data/rehber.js';
 import saha from '../assets/foto/tesis.jpg';
-const fotolar = import.meta.glob('../assets/foto/*-platform.jpg', { eager: true, import: 'default' });
-const th = import.meta.glob('../assets/foto/telehandler.jpg', { eager: true, import: 'default' });
-const foto = (s) => fotolar[`../assets/foto/${s}.jpg`] ?? th[`../assets/foto/${s}.jpg`];
 const one = ['compact-12', 'compact-10dx', 'ha-15-ip', 'ha-20-px', 'h-28-tj', 'star-10', 'teupen-leo30t', 'htl-3617'].map((s) => URUNLER.find((u) => u.slug === s));
 const enY = Math.floor(Math.max(...URUNLER.map((u) => u.h)));
 const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }];
@@ -32,7 +30,7 @@ const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '
     <Slider />
   </section>
 
-  <section class="sec">
+  <section class="sec isik">
     <div class="wrap">
       <div class="bas"><h2>Hangi iş, hangi makine?</h2><a class="btn" href="/kiralik/">{URUNLER.length} modelin tümü</a></div>
       <div class="katlar">
@@ -40,12 +38,12 @@ const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '
           const l = URUNLER.filter((u) => u.kategori === k.slug);
           return (
             <a class="kat" href={`/kiralik/${k.slug}/`}>
-              <Image src={foto(k.slug)} alt={`${k.ad} sahada`} widths={[360, 640, 900]} sizes="(max-width:520px) 100vw, (max-width:960px) 50vw, 310px" />
+              <Dekupe ad={k.slug} alt={`Kiralık ${k.ad.toLocaleLowerCase('tr-TR')}`} sizes="(max-width:520px) 40vw, (max-width:960px) 30vw, 220px" />
               <span><h3>{k.cogul}</h3><small>{k.kisa}</small><b>{l.length} model, {Math.floor(Math.max(...l.map((u) => u.h)))} m’ye kadar</b></span>
             </a>
           );
         })}
-        <a class="kat" href="/rehber/hangi-platform-secilmeli/" style="background:var(--amber);color:var(--ink)"><span style="background:none"><h3>Emin değil misiniz?</h3><small style="color:var(--ink)">5 soruda doğru makineyi bulun.</small></span></a>
+        <a class="kat sor" href="/rehber/hangi-platform-secilmeli/"><i aria-hidden="true">?</i><span><h3>Emin değil misiniz?</h3><small>5 soruda doğru makineyi bulun.</small><b>Rehberi açın</b></span></a>
       </div>
     </div>
   </section>
@@ -79,7 +77,10 @@ const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '
           <li><b>Operatör eğitimi.</b> <a href="/egitim/">IPAF ve operatör eğitimleriyle</a> ekibiniz güvenle çalışır.</li>
         </ul>
       </div>
-      <Image src={saha} alt="Rent Rise tesisi ve platform filosu" widths={[480, 720, 1100]} sizes="(max-width:860px) 100vw, 600px" />
+      <figure class="cerceve">
+        <Image src={saha} alt="Rent Rise tesisi ve platform filosu" widths={[480, 720, 1100]} sizes="(max-width:860px) 100vw, 600px" />
+        <figcaption><span><b>{URUNLER.length}</b> model</span><span><b>{enY} m</b> yüksekliğe kadar</span><span><b>{BOLGELER.length}</b> ilde park</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -92,7 +93,7 @@ const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
+  <section class="sec beyaz">
     <div class="wrap iki">
       <div><h2>Sık sorulanlar</h2><Sss sorular={SSS} /></div>
       <div><h2>Kiralamadan önce okuyun</h2><ul class="satirlar">{YAZILAR.map((y) => <li><a href={`/rehber/${y.slug}/`}><b>{y.baslik}</b></a><br /><span class="alt">{y.ozet}</span></li>)}</ul></div>

@@ -1,0 +1,12 @@
+---
+// Arka planı silinmiş makine: ışık halesi, halkalar ve zemin gölgesiyle sahnelenir.
+import { Image } from 'astro:assets';
+const dekupeler = import.meta.glob('../assets/dekupe/*.webp', { eager: true, import: 'default' });
+const { ad, alt = '', oncelik = false, sizes = '(max-width:860px) 60vw, 420px', etiket } = Astro.props;
+const src = dekupeler[`../assets/dekupe/${ad}.webp`];
+const widths = [240, 360, 520, src.width].filter((w, i, l) => w <= src.width && l.indexOf(w) === i);
+---
+<div class="dekupe">
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} quality={70} loading={oncelik ? 'eager' : 'lazy'} fetchpriority={oncelik ? 'high' : undefined} />
+  {etiket && <span class="olcu"><b>{etiket}</b> çalışma yüksekliği</span>}
+</div>

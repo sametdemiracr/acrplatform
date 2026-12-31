@@ -1,10 +1,12 @@
 ---
+import Bas from '../../components/Bas.astro';
 import Sayfa from '../../layouts/Sayfa.astro';
 import Cagri from '../../components/Cagri.astro';
 import { YAZILAR } from '../../data/rehber.js';
 ---
 <Sayfa title="Platform Kiralama Rehberi | ACR Platform" description="Doğru platformu seçmek, kiralama fiyatını etkileyen kalemler ve yüksekte çalışma güvenliği üzerine kısa rehberler." izler={[['Rehber', '/rehber/']]}>
-  <div class="wrap sayfabas"><h1>Kiralama rehberi</h1></div>
+  <Bas baslik="Kiralama rehberi" dekupe="orumcek-platform" alt="Örümcek platform">
+  </Bas>
   <div class="wrap sec kutular" style="padding-top:0">{YAZILAR.map((y) => <a class="kutu" href={`/rehber/${y.slug}/`}><h2 style="font-size:1.3rem">{y.baslik}</h2><p class="alt">{y.ozet}</p></a>)}</div>
   <Cagri />
 </Sayfa>

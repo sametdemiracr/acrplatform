@@ -1,4 +1,5 @@
 ---
+import Bas from '../../components/Bas.astro';
 import Sayfa from '../../layouts/Sayfa.astro';
 import Cagri from '../../components/Cagri.astro';
 import { BOLGELER } from '../../data/bolgeler.js';
@@ -10,7 +11,8 @@ const subeler = SUBELER.filter((s) => s.slug === b.slug);
 const schema = [{ '@type': 'Service', name: `${b.ad} platform kiralama`, serviceType: 'Personel yükseltici platform kiralama', areaServed: { '@type': 'City', name: b.ad }, provider: { '@id': `${SITE.url}/#firma` } }];
 ---
 <Sayfa title={`${b.ad} Platform Kiralama | Kiralık Makaslı ve Eklemli Platform`} description={`${b.ad} kiralık platform: makaslı, eklemli, teleskopik, örümcek platform ve telehandler. ${subeler.map((s) => s.tel).join(', ')}`} izler={[['Bölgeler', '/bolgeler/'], [b.ad, `/bolgeler/${b.slug}/`]]} schema={schema}>
-  <div class="wrap sayfabas"><h1>{b.ad} platform kiralama</h1><p>{b.giris}</p></div>
+  <Bas baslik={`${b.ad} platform kiralama`} dekupe="eklemli-platform" alt={`${b.ad} kiralık eklemli platform`}><p>{b.giris}</p>
+  </Bas>
   <div class="wrap iki">
     <div>
       {subeler.map((s) => (
