@@ -1,8 +1,10 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/figtree/wght.css';
 import '../styles/global.css';
-import yazitipi from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import yazitipiExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
+import f1 from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import f3 from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import f4 from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/marka/logo-acik.png';
 import ogFoto from '../assets/foto/filo-eklemli.jpg';
@@ -49,8 +51,7 @@ const menu = [['/kiralik/', 'Kiralık Platformlar'], ['/hizmetler/', 'Hizmetler'
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="preload" href={yazitipi} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={yazitipiExt} as="font" type="font/woff2" crossorigin />
+{[f1, f3, f4].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
 <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
 </head>
 <body>

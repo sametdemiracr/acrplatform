@@ -1,0 +1,106 @@
+---
+import { getImage } from 'astro:assets';
+import filo from '../assets/foto/filo-eklemli.jpg';
+import makas from '../assets/foto/makasli-platform.jpg';
+import tele from '../assets/foto/teleskopik-platform.jpg';
+import tesis from '../assets/foto/tesis.jpg';
+
+const slaytlar = [
+  { src: filo, alt: 'Sıralanmış Rent Rise kiralık eklemli platform filosu', ad: 'Eklemli platformlar', url: '/kiralik/eklemli-platform/', konum: '30% 50%' },
+  { src: makas, alt: 'Yükseltilmiş kiralık makaslı platform filosu', ad: 'Makaslı platformlar', url: '/kiralik/makasli-platform/', konum: '50% 70%' },
+  { src: tele, alt: 'Teleskopik platform sepetinde emniyet kemerli iki operatör', ad: 'Teleskopik platformlar', url: '/kiralik/teleskopik-platform/', konum: '62% 50%' },
+  { src: tesis, alt: 'Rent Rise Tuzla tesisi ve makine parkı', ad: 'Tuzla makine parkımız', url: '/bolgeler/istanbul/', konum: '40% 50%' },
+];
+const sizes = '(max-width:860px) 100vw, 56vw';
+const resimler = await Promise.all(slaytlar.map(async (s) => ({
+  ...s,
+  img: await getImage({ src: s.src, format: 'avif', quality: 48, widths: [480, 720, 960, 1280, 1600], sizes }),
+})));
+---
+<div class="slider" data-slider role="group" aria-roledescription="slider" aria-label="Makine parkından fotoğraflar">
+  <div class="sahne">
+    {resimler.map((s, i) => (
+      <figure class:list={['slayt', { aktif: i === 0 }]} aria-hidden={i ? 'true' : 'false'}>
+        <img
+          src={i ? undefined : s.img.src} srcset={i ? undefined : s.img.srcSet.attribute}
+          data-src={i ? s.img.src : undefined} data-srcset={i ? s.img.srcSet.attribute : undefined}
+          sizes={sizes} alt={s.alt} width="1600" height="1200" style={`object-position:${s.konum}`}
+          loading="eager" fetchpriority={i ? 'low' : 'high'}
+        />
+      </figure>
+    ))}
+  </div>
+  <div class="alt-serit">
+    <a class="etiket" data-etiket href={slaytlar[0].url}>{slaytlar[0].ad}</a>
+    <div class="noktalar">
+      {slaytlar.map((s, i) => <button type="button" data-git={i} data-ad={s.ad} data-url={s.url} aria-label={`${i + 1}. fotoğraf: ${s.ad}`} aria-current={i === 0 ? 'true' : 'false'}><i></i></button>)}
+      <button type="button" class="durdur" data-durdur aria-label="Otomatik geçişi durdur">❚❚</button>
+    </div>
+  </div>
+</div>
+<script>
+  const kok = document.querySelector<HTMLElement>('[data-slider]')!;
+  const slaytlar = [...kok.querySelectorAll<HTMLElement>('.slayt')];
+  const noktalar = [...kok.querySelectorAll<HTMLButtonElement>('[data-git]')];
+  const etiket = kok.querySelector<HTMLAnchorElement>('[data-etiket]')!;
+  const durdur = kok.querySelector<HTMLButtonElement>('[data-durdur]')!;
+  let simdi = 0, zaman = 0, durdu = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const yukle = (i: number) => {
+    const im = slaytlar[i].querySelector('img')!;
+    if (!im.dataset.src) return;
+    im.srcset = im.dataset.srcset!; im.src = im.dataset.src;
+    delete im.dataset.src;
+  };
+  const git = async (i: number) => {
+    i = (i + slaytlar.length) % slaytlar.length;
+    yukle(i);
+    await slaytlar[i].querySelector('img')!.decode().catch(() => {});
+    slaytlar.forEach((s, n) => { s.classList.toggle('aktif', n === i); s.setAttribute('aria-hidden', String(n !== i)); });
+    noktalar.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+    etiket.textContent = noktalar[i].dataset.ad!; etiket.href = noktalar[i].dataset.url!;
+    simdi = i; kur();
+  };
+  const kur = () => {
+    clearTimeout(zaman);
+    kok.classList.toggle('duruk', durdu);
+    durdur.textContent = durdu ? '▶' : '❚❚';
+    durdur.setAttribute('aria-label', durdu ? 'Otomatik geçişi başlat' : 'Otomatik geçişi durdur');
+    if (!durdu) zaman = window.setTimeout(() => (document.hidden ? kur() : git(simdi + 1)), 6000);
+  };
+  noktalar.forEach((d, n) => d.addEventListener('click', () => git(n)));
+  durdur.addEventListener('click', () => { durdu = !durdu; kur(); });
+  let x = 0;
+  kok.addEventListener('touchstart', (e) => (x = e.touches[0].clientX), { passive: true });
+  kok.addEventListener('touchend', (e) => { const f = e.changedTouches[0].clientX - x; if (Math.abs(f) > 50) git(simdi + (f < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('load', () => { yukle(1); kur(); });
+</script>
+<style>
+  .slider { position: relative; min-height: 320px; overflow: hidden; isolation: isolate; }
+  /* Rent Rise okunu andıran sivri sol kenar ve amber şerit */
+  .sahne { position: absolute; inset: 0; background: var(--amber); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 84px 50%); }
+  .slayt { position: absolute; inset: 0 0 0 10px; margin: 0; opacity: 0; transition: opacity 1.1s ease; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 84px 50%); background: var(--ink2); }
+  .slayt img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08) contrast(1.05); transform: scale(1.02); }
+  .slayt.aktif { opacity: 1; }
+  .slayt.aktif img { animation: yaklas 8s ease-out both; }
+  .duruk .slayt img { animation: none; }
+  .slayt::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,19,17,.28), transparent 30%, transparent 55%, rgba(19,19,17,.82)), linear-gradient(90deg, rgba(19,19,17,.35), transparent 35%); }
+  @keyframes yaklas { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+  .alt-serit { position: absolute; left: clamp(20px, 6vw, 80px); right: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3vw, 32px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; z-index: 2; }
+  .etiket { color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; background: rgba(19,19,17,.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.22); border-left: 4px solid var(--amber); border-radius: 6px; padding: 10px 16px; }
+  .etiket:hover { background: rgba(19,19,17,.85); }
+  .noktalar { display: flex; align-items: center; margin-left: auto; }
+  .noktalar button { background: none; border: 0; padding: 14px 4px; cursor: pointer; color: #fff; min-width: 34px; }
+  .noktalar i { display: block; width: 30px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.45); }
+  .noktalar [aria-current='true'] i { background: var(--amber); }
+  .durdur { font-size: .75rem; }
+  @media (max-width: 860px) {
+    .slider { min-height: 290px; }
+    .sahne { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 50% 100%, 0 calc(100% - 22px)); }
+    .slayt { inset: 0 0 6px 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }
+    .alt-serit { left: 14px; right: 8px; bottom: 26px; flex-wrap: nowrap; }
+    .etiket { font-size: .85rem; padding: 8px 12px; }
+    .noktalar button { min-width: 28px; }
+    .noktalar i { width: 18px; }
+  }
+</style>

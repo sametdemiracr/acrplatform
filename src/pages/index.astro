@@ -1,5 +1,6 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
+import Slider from '../components/Slider.astro';
 import Sayfa from '../layouts/Sayfa.astro';
 import Kart from '../components/Kart.astro';
 import Sss from '../components/Sss.astro';
@@ -9,7 +10,6 @@ import { URUNLER } from '../data/urunler.js';
 import { BOLGELER } from '../data/bolgeler.js';
 import { SSS } from '../data/sss.js';
 import { YAZILAR } from '../data/rehber.js';
-import hero from '../assets/foto/filo-eklemli.jpg';
 import saha from '../assets/foto/tesis.jpg';
 const fotolar = import.meta.glob('../assets/foto/*-platform.jpg', { eager: true, import: 'default' });
 const th = import.meta.glob('../assets/foto/telehandler.jpg', { eager: true, import: 'default' });
@@ -29,7 +29,7 @@ const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '
         <button class="btn amber" type="submit">Makineleri göster</button>
       </form>
     </div>
-    <div class="foto"><Picture src={hero} formats={['avif']} fallbackFormat="webp" quality={45} alt="Sıralanmış Rent Rise kiralık eklemli platform filosu" widths={[480, 720, 960, 1280, 1680]} sizes="(max-width:860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
+    <Slider />
   </section>
 
   <section class="sec">
