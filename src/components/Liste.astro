@@ -1,0 +1,43 @@
+---
+// Filtreli ürün listesi. Tüm ürünler sunucuda basılır; filtre yalnızca gizler.
+import Kart from './Kart.astro';
+import { KATEGORILER } from '../data/kategoriler.js';
+const { urunler, kategoriSecimi = false } = Astro.props;
+---
+<form class="filtre" data-filtre>
+  <label>En az çalışma yüksekliği
+    <select name="h"><option value="">Tümü</option>{[6, 8, 10, 12, 14, 16, 18, 20, 22, 26, 30, 40].map((n) => <option value={n}>{n} m ve üzeri</option>)}</select>
+  </label>
+  {kategoriSecimi && <label>Makine tipi<select name="kat"><option value="">Tümü</option>{KATEGORILER.map((k) => <option value={k.slug}>{k.ad}</option>)}</select></label>}
+  <label>Enerji<select name="enerji"><option value="">Tümü</option><option>Akülü</option><option>Dizel</option><option>Çift Enerjili</option></select></label>
+</form>
+<p class="alt" data-adet aria-live="polite">{urunler.length} model</p>
+<div class="urunler">{urunler.map((u) => <Kart u={u} />)}</div>
+<p data-bos hidden>Bu ölçütlerde model yok. Filtreyi genişletin veya <a href="/teklif/">ihtiyacınızı yazın</a>.</p>
+<script>
+  const f = document.querySelector('[data-filtre]') as HTMLFormElement;
+  const kartlar = [...document.querySelectorAll<HTMLElement>('.kart')];
+  const q = new URLSearchParams(location.search);
+  [...f.elements].forEach((el: any) => {
+    const v = q.get(el.name);
+    if (!v) return;
+    if (el.name === 'h') {
+      // listede olmayan bir değer geldiyse seçenek olarak ekle
+      if (![...el.options].some((o: any) => o.value === v) && Number(v) > 0) el.add(new Option(`${Number(v)} m ve üzeri`, v));
+    }
+    el.value = v;
+  });
+  const uygula = () => {
+    const d = new FormData(f), h = Number(d.get('h')), kat = d.get('kat'), en = d.get('enerji');
+    let n = 0;
+    for (const k of kartlar) {
+      const ok = (!h || Number(k.dataset.h) >= h) && (!kat || k.dataset.kat === kat) && (!en || k.dataset.enerji === en);
+      k.hidden = !ok; if (ok) n++;
+    }
+    document.querySelector('[data-adet]')!.textContent = `${n} model`;
+    (document.querySelector('[data-bos]') as HTMLElement).hidden = n > 0;
+  };
+  f.addEventListener('change', uygula);
+  f.addEventListener('submit', (e) => e.preventDefault());
+  uygula();
+</script>

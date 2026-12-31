@@ -1,0 +1,21 @@
+# ACR Platform: arama motorları ve yapay zekâ asistanları siteyi tarayabilir.
+User-agent: *
+Allow: /
+Disallow: /form.php
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /form.php
+
+Sitemap: https://acrplatform.com/sitemap.xml

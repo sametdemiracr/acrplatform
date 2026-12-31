@@ -1,0 +1,52 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Sayfa from '../../../layouts/Sayfa.astro';
+import Kart from '../../../components/Kart.astro';
+import { URUNLER, gorsel, urunUrl, sayi, aciklama, ETIKET } from '../../../data/urunler.js';
+import { kategori } from '../../../data/kategoriler.js';
+import { SITE } from '../../../data/site.js';
+export const getStaticPaths = () => URUNLER.map((u) => ({ params: { kategori: u.kategori, urun: u.slug }, props: { u } }));
+const { u } = Astro.props;
+const k = kategori(u.kategori);
+const metin = aciklama(u);
+const benzer = URUNLER.filter((x) => x.kategori === u.kategori && x.slug !== u.slug).sort((a, b) => Math.abs(a.h - u.h) - Math.abs(b.h - u.h)).slice(0, 4);
+const foto = await getImage({ src: gorsel(u.gorseller[0]), width: 900, format: 'jpg' });
+const satirlar = Object.entries(ETIKET).filter(([a]) => u.specs[a]).map(([a, e]) => [e, u.specs[a]]);
+// Satış fiyatı olmadığından Product yerine kiralama hizmeti olarak işaretlenir.
+const schema = [{
+  '@type': 'Service', name: `Kiralık ${u.ad}`, serviceType: `${k.ad} kiralama`, description: metin, url: SITE.url + urunUrl(u),
+  image: new URL(foto.src, SITE.url).href, provider: { '@id': `${SITE.url}/#firma` }, areaServed: 'Türkiye',
+}];
+const baslik = `Kiralık ${u.ad} – ${sayi(u.h)} m ${k.ad} | ACR Platform`;
+---
+<Sayfa title={baslik} description={metin.slice(0, 160)} gorsel={gorsel(u.gorseller[0])} izler={[['Kiralık platformlar', '/kiralik/'], [k.cogul, `/kiralik/${k.slug}/`], [u.ad, urunUrl(u)]]} schema={schema}>
+  <div class="wrap iki" style="padding-block:28px 56px">
+    <div class="galeri">
+      <Image src={gorsel(u.gorseller[0])} alt={`Kiralık ${u.ad} ${k.ad.toLocaleLowerCase('tr-TR')}`} widths={[420, 640, 900]} sizes="(max-width:860px) 100vw, 600px" loading="eager" fetchpriority="high" />
+      {u.gorseller.length > 1 && <div class="kucuk">{u.gorseller.slice(1).map((g, i) => <Image src={gorsel(g)} alt={`${u.ad} fotoğraf ${i + 2}`} widths={[200, 400]} sizes="(max-width:860px) 45vw, 290px" />)}</div>}
+    </div>
+    <div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Kiralık {u.ad}</h1>
+      <p>{metin}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 32px">
+        <button class="btn" type="button" data-ekle={u.slug} aria-pressed="false">Listeye ekle</button>
+        <a class="btn amber" href={`/teklif/?model=${u.slug}`}>Bu makine için teklif al</a>
+        <a class="btn" href={`https://wa.me/${SITE.wa}?text=${encodeURIComponent(`Merhaba, ${u.ad} kiralamak istiyorum.`)}`} rel="noopener">WhatsApp</a>
+      </div>
+      <h2 style="font-size:1.4rem">Teknik özellikler</h2>
+      <div class="tablo-kay"><table class="tablo"><tbody>{satirlar.map(([e, d]) => <tr><th scope="row">{e}</th><td>{d}</td></tr>)}</tbody></table></div>
+      {u.pdf.length > 0 && <p style="margin-top:16px">{u.pdf.map((p, i) => <Fragment><a href={p} rel="noopener">Üretici dokümanı {u.pdf.length > 1 ? i + 1 : ''} (PDF)</a><br /></Fragment>)}</p>}
+      <p class="alt" style="font-size:.9rem">Değerler bilgilendirme amaçlıdır. Kullanımdan önce üretici dokümanını esas alın.</p>
+      <h2 style="font-size:1.4rem;margin-top:32px">Kullanım alanları</h2>
+      <ul class="satirlar">{k.ne.map((x) => <li>{x}</li>)}</ul>
+      <p style="margin-top:16px" class="alt">{k.dikkat}</p>
+    </div>
+  </div>
+  <div class="wrap sec" style="padding-top:0"><h2>Yakın modeller</h2><div class="urunler">{benzer.map((x) => <Kart u={x} />)}</div></div>
+</Sayfa>
+<style>
+  .galeri > :global(img) { width: 100%; aspect-ratio: 4/5; max-height: calc(100svh - 130px); object-fit: cover; }
+  .kucuk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .kucuk :global(img) { aspect-ratio: 4/3; object-fit: cover; }
+  @media (min-width: 861px) { .galeri { position: sticky; top: 94px; } }
+</style>

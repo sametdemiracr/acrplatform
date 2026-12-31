@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Cagri from '../components/Cagri.astro';
+import saha from '../assets/foto/saha.jpg';
+---
+<Sayfa title="Platform Kiralama Hizmetleri: Kısa ve Uzun Dönem | ACR Platform" description="Kısa, orta ve uzun dönem platform kiralama, yerinde makine tespiti, servis ve bakım desteği, operatör eğitimi." izler={[['Hizmetler', '/hizmetler/']]}>
+  <div class="wrap sayfabas"><h1>Kiralama ve saha hizmetleri</h1><p class="alt">Makineyi göndermekle iş bitmez; seçimden iadeye kadar yanınızdayız.</p></div>
+  <div class="wrap sec iki" style="padding-top:0">
+    <ul class="satirlar">
+      <li><h2 style="font-size:1.3rem">Platform kiralama</h2><p>Her modeli kısa, orta veya uzun dönem kiralayabilirsiniz. Uzun dönem projelerde farklı model ihtiyacınız yurt dışından getirilerek karşılanabilir.</p></li>
+      <li><h2 style="font-size:1.3rem">Yerinde makine tespiti</h2><p>İşinize uygun makineyi kendiniz seçin veya uzmanımızın sahada belirlemesini isteyin.</p></li>
+      <li><h2 style="font-size:1.3rem">Servis ve bakım desteği</h2><p>Kiralama süresince eğitimli teknisyen kadrosu ve geniş yedek parça stoğuyla servis, bakım ve danışmanlık.</p></li>
+      <li><h2 style="font-size:1.3rem">Operatör eğitimi</h2><p>Ekibinizin makineyi güvenli kullanması için <a href="/egitim/">eğitim programları</a>.</p></li>
+    </ul>
+    <Image src={saha} alt="Şantiyede çalışan kiralık eklemli platform" widths={[480, 918]} sizes="(max-width:860px) 100vw, 600px" loading="eager" />
+  </div>
+  <Cagri />
+</Sayfa>

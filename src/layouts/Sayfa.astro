@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import yazitipi from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import yazitipiExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/marka/logo-acik.png';
+import ogFoto from '../assets/foto/filo-eklemli.jpg';
+import { SITE, SUBELER, telLink } from '../data/site.js';
+import { KATEGORILER } from '../data/kategoriler.js';
+import { BOLGELER } from '../data/bolgeler.js';
+
+const { title, description, schema = [], izler = [], noindex = false, gorsel = ogFoto } = Astro.props;
+const yol = Astro.url.pathname;
+const canonical = new URL(yol, SITE.url).href;
+const og = await getImage({ src: gorsel, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const adres = (s) => ({ '@type': 'PostalAddress', streetAddress: s.adres, addressLocality: s.il, postalCode: s.posta, addressCountry: 'TR' });
+const org = {
+  '@type': ['Organization', 'LocalBusiness'], '@id': `${SITE.url}/#firma`,
+  name: SITE.ad, legalName: SITE.unvan, alternateName: SITE.marka, url: SITE.url,
+  logo: `${SITE.url}/icon-512.png`, image: new URL(og.src, SITE.url).href,
+  telephone: SITE.telHref, email: SITE.eposta, foundingDate: String(SITE.kurulus),
+  address: adres(SUBELER[0]), areaServed: { '@type': 'Country', name: 'Türkiye' },
+  sameAs: [SITE.anaSite, ...SITE.sosyal.map((s) => s[1])],
+  department: SUBELER.slice(1).map((s) => ({ '@type': 'LocalBusiness', name: `${SITE.ad} ${s.ad}`, telephone: telLink(s.tel).slice(4), address: adres(s) })),
+};
+const graph = [org, { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.ad, inLanguage: 'tr-TR', publisher: { '@id': org['@id'] } }, ...schema];
+if (izler.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Ana sayfa', '/'], ...izler].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u, SITE.url).href })) });
+const menu = [['/kiralik/', 'Kiralık Platformlar'], ['/hizmetler/', 'Hizmetler'], ['/egitim/', 'Operatör Eğitimi'], ['/bolgeler/', 'Bölgeler'], ['/rehber/', 'Rehber'], ['/iletisim/', 'İletişim']];
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex,follow" /> : <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />}
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:site_name" content={SITE.ad} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(og.src, SITE.url).href} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#131311" />
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href={yazitipi} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={yazitipiExt} as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ACR Platform, Rent Rise ana sayfa"><Image src={logo} alt="Rent Rise" width={255} loading="eager" /></a>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      {menu.map(([u, a]) => <a href={u} aria-current={yol.startsWith(u) ? 'page' : undefined}>{a}</a>)}
+    </nav>
+    <a class="btn amber" href="/teklif/"><span><span class="uzun">Kiralama listem</span><span class="mobil">Listem</span></span> <span class="sayac" data-sayac>0</span></a>
+    <button class="menuac" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü">☰</button>
+  </div>
+</header>
+<main id="icerik">
+  {izler.length > 0 && (
+    <nav class="wrap iz" aria-label="Sayfa yolu">
+      <a href="/">Ana sayfa</a>{izler.map(([a, u], i) => <Fragment> / {i === izler.length - 1 ? <span>{a}</span> : <a href={u}>{a}</a>}</Fragment>)}
+    </nav>
+  )}
+  <slot />
+</main>
+<footer class="alt-bilgi">
+  <div class="wrap">
+    <div class="kolon">
+      <div>
+        <Image src={logo} alt="Rent Rise" width={180} />
+        <p style="margin-top:16px">{SITE.unvan}<br />{SITE.kurulus} yılından bu yana personel yükseltici platform kiralama.</p>
+        <p><a href={`tel:${SITE.telHref}`}>{SITE.tel}</a><br /><a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></p>
+      </div>
+      <div><h2>Kiralık makineler</h2><ul>{KATEGORILER.map((k) => <li><a href={`/kiralik/${k.slug}/`}>{k.baslik}</a></li>)}</ul></div>
+      <div><h2>Bölgeler</h2><ul>{BOLGELER.map((b) => <li><a href={`/bolgeler/${b.slug}/`}>{b.ad} platform kiralama</a></li>)}</ul></div>
+      <div><h2>Kurumsal</h2><ul>
+        <li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/rehber/">Kiralama rehberi</a></li><li><a href="/iletisim/">İletişim</a></li>
+        <li><a href={SITE.anaSite} rel="me">rentrise.com.tr</a></li>
+        {SITE.sosyal.map(([a, u]) => <li><a href={u} rel="me noopener">{a}</a></li>)}
+        <li><a href="/kvkk/">KVKK</a></li><li><a href="/cerez-politikasi/">Çerez politikası</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:40px 0 0;border-top:1px solid #34342f;padding-top:20px">© {new Date().getFullYear()} {SITE.unvan}</p>
+  </div>
+</footer>
+<div class="cubuk">
+  <a href={`tel:${SITE.telHref}`}>Ara</a>
+  <a href={`https://wa.me/${SITE.wa}`} rel="noopener">WhatsApp</a>
+  <a href="/teklif/">Teklif al (<span data-sayac>0</span>)</a>
+</div>
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

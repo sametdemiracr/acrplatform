@@ -1,0 +1,76 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import { URUNLER, urunUrl } from '../data/urunler.js';
+import { BOLGELER } from '../data/bolgeler.js';
+import { SITE } from '../data/site.js';
+const veri = Object.fromEntries(URUNLER.map((u) => [u.slug, [u.ad, u.h, urunUrl(u)]]));
+---
+<Sayfa title="Platform Kiralama Teklifi Al | ACR Platform" description="Kiralık platform listenizi, ilinizi ve tarihlerinizi gönderin; size uygun makine için teklif hazırlayalım." izler={[['Teklif al', '/teklif/']]}>
+  <div class="wrap sayfabas"><h1>Kiralama teklifi</h1><p class="alt">Formu gönderebilir ya da aynı bilgileri tek dokunuşla WhatsApp’tan iletebilirsiniz.</p></div>
+  <div class="wrap sec iki" style="padding-top:0">
+    <div>
+      <h2 style="font-size:1.4rem">Listeniz</h2>
+      <ul class="satirlar" data-liste></ul>
+      <p data-bos>Listeniz boş. Sorun değil, ihtiyacınızı aşağıdaki açıklamaya yazın ya da <a href="/kiralik/">makinelere göz atın</a>.</p>
+    </div>
+    <form class="form" action="/form.php" method="post" data-form>
+      <input type="hidden" name="makineler" />
+      <label>Ad soyad<input name="ad" required autocomplete="name" /></label>
+      <label>Firma<input name="firma" autocomplete="organization" /></label>
+      <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" /></label>
+      <label>E-posta<input name="eposta" type="email" autocomplete="email" /></label>
+      <label>İl / ilçe<input name="il" list="iller" required /><datalist id="iller">{BOLGELER.map((b) => <option value={b.ad} />)}</datalist></label>
+      <label>Operatör<select name="operator"><option>İstemiyorum</option><option>Operatörlü istiyorum</option><option>Eğitim istiyorum</option></select></label>
+      <label>Başlangıç tarihi<input name="baslangic" type="date" /></label>
+      <label>Süre (gün)<input name="sure" type="number" min="1" inputmode="numeric" /></label>
+      <label class="tam">İşin açıklaması<textarea name="mesaj" rows="4" placeholder="Çalışma yüksekliği, zemin, iç veya dış mekân"></textarea></label>
+      <label class="gizli" aria-hidden="true">Boş bırakın<input name="web_adresi" tabindex="-1" autocomplete="off" /></label>
+      <label class="tam onay"><input type="checkbox" name="kvkk" value="1" required /> <span><a href="/kvkk/" target="_blank">KVKK aydınlatma metnini</a> okudum.</span></label>
+      <p class="tam" data-durum role="status"></p>
+      <button class="btn amber" type="submit">Talebi gönder</button>
+      <button class="btn" type="button" data-wa data-no={SITE.wa}>WhatsApp ile gönder</button>
+    </form>
+  </div>
+  <script type="application/json" id="urun-veri" is:inline set:html={JSON.stringify(veri)} />
+</Sayfa>
+<script>
+  import { oku, yaz } from '../scripts/site.js';
+  const veri = JSON.parse(document.getElementById('urun-veri')!.textContent!);
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const liste = document.querySelector('[data-liste]')!;
+  const durum = document.querySelector('[data-durum]')!;
+  const gelen = new URLSearchParams(location.search).get('model');
+  if (gelen && Object.hasOwn(veri, gelen) && !oku().includes(gelen)) yaz([...oku(), gelen]);
+  const secili = () => oku().filter((s: string) => Object.hasOwn(veri, s));
+  const ciz = () => {
+    liste.replaceChildren(...secili().map((s: string) => {
+      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('button');
+      a.href = veri[s][2]; a.textContent = `${veri[s][0]} (${veri[s][1]} m)`;
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Çıkar'; b.style.cssText = 'float:right;min-height:36px;padding:0 12px';
+      b.onclick = () => { yaz(oku().filter((x: string) => x !== s)); ciz(); };
+      li.append(b, a); return li;
+    }));
+    (document.querySelector('[data-bos]') as HTMLElement).hidden = secili().length > 0;
+    (form.elements.namedItem('makineler') as HTMLInputElement).value = secili().map((s: string) => veri[s][0]).join(', ');
+  };
+  ciz();
+  form.querySelector('[data-wa]')!.addEventListener('click', (e) => {
+    const d = new FormData(form);
+    const satir = [['makineler', 'Makineler'], ['ad', 'Ad'], ['firma', 'Firma'], ['il', 'Konum'], ['baslangic', 'Başlangıç'], ['sure', 'Süre (gün)'], ['operator', 'Operatör'], ['mesaj', 'Not']]
+      .filter(([a]) => d.get(a)).map(([a, e]) => `${e}: ${d.get(a)}`);
+    window.open(`https://wa.me/${(e.currentTarget as HTMLElement).dataset.no}?text=${encodeURIComponent(['Kiralama talebi', ...satir].join('\n'))}`, '_blank', 'noopener');
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dugme = form.querySelector('[type=submit]') as HTMLButtonElement;
+    dugme.disabled = true; durum.textContent = 'Gönderiliyor…';
+    try {
+      const y = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!y.ok || !(await y.json()).ok) throw new Error();
+      form.reset(); yaz([]); ciz();
+      durum.textContent = 'Talebiniz alındı. En kısa sürede sizi arayacağız.';
+    } catch {
+      durum.textContent = 'Form gönderilemedi. Lütfen WhatsApp ile gönderin veya bizi arayın.';
+    } finally { dugme.disabled = false; }
+  });
+</script>

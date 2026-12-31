@@ -1,0 +1,29 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import Cagri from '../../components/Cagri.astro';
+import { BOLGELER } from '../../data/bolgeler.js';
+import { KATEGORILER } from '../../data/kategoriler.js';
+import { SITE, SUBELER, telLink } from '../../data/site.js';
+export const getStaticPaths = () => BOLGELER.map((b) => ({ params: { il: b.slug }, props: { b } }));
+const { b } = Astro.props;
+const subeler = SUBELER.filter((s) => s.slug === b.slug);
+const schema = [{ '@type': 'Service', name: `${b.ad} platform kiralama`, serviceType: 'Personel yükseltici platform kiralama', areaServed: { '@type': 'City', name: b.ad }, provider: { '@id': `${SITE.url}/#firma` } }];
+---
+<Sayfa title={`${b.ad} Platform Kiralama | Kiralık Makaslı ve Eklemli Platform`} description={`${b.ad} kiralık platform: makaslı, eklemli, teleskopik, örümcek platform ve telehandler. ${subeler.map((s) => s.tel).join(', ')}`} izler={[['Bölgeler', '/bolgeler/'], [b.ad, `/bolgeler/${b.slug}/`]]} schema={schema}>
+  <div class="wrap sayfabas"><h1>{b.ad} platform kiralama</h1><p>{b.giris}</p></div>
+  <div class="wrap iki">
+    <div>
+      {subeler.map((s) => (
+        <div class="kutu" style="margin-bottom:14px"><h2 style="font-size:1.25rem">{s.ad} şubesi</h2><p>{s.adres}, {s.il}</p>
+          <p><a href={telLink(s.tel)}><b>{s.tel}</b></a><br /><a href={`mailto:${s.eposta}`}>{s.eposta}</a></p>
+          <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Rent Rise ${s.adres} ${s.il}`)}`} rel="noopener">Haritada aç</a></p></div>
+      ))}
+    </div>
+    <div><h2>Hizmet verdiğimiz bölgeler</h2><ul class="satirlar">{b.cevre.map((c) => <li>{c}</li>)}</ul></div>
+  </div>
+  <div class="wrap sec iki">
+    <div><h2>{b.ad}’da sık yapılan işler</h2><p>{b.isler}</p><p>{b.ek}</p></div>
+    <div><h2>Kiralık makine tipleri</h2><ul class="satirlar">{KATEGORILER.map((k) => <li><a href={`/kiralik/${k.slug}/`}><b>{k.baslik}</b></a><br /><span class="alt">{k.kisa}</span></li>)}</ul></div>
+  </div>
+  <Cagri />
+</Sayfa>

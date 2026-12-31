@@ -1,0 +1,11 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import { SITE } from '../data/site.js';
+---
+<Sayfa title="Çerez Politikası | ACR Platform" description="acrplatform.com çerez ve tarayıcı depolaması kullanımı." noindex>
+  <div class="wrap sec"><div class="yazi"><h1 style="font-size:2rem">Çerez politikası</h1>
+    <p>Bu site analiz, reklam veya izleme çerezi kullanmaz ve üçüncü taraf izleme kodu yüklemez.</p>
+    <p>Kiralama listenize eklediğiniz makineler yalnızca kendi tarayıcınızın yerel depolamasında tutulur. Formu göndermediğiniz sürece bize iletilmez; tarayıcı verilerinizi temizleyerek silebilirsiniz.</p>
+    <p>Form veya iletişim kanalıyla paylaştığınız veriler için <a href="/kvkk/">KVKK aydınlatma metnine</a> bakın. Sorularınız için: <a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></p>
+  </div></div>
+</Sayfa>

@@ -1,0 +1,10 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import Cagri from '../../components/Cagri.astro';
+import { BOLGELER } from '../../data/bolgeler.js';
+---
+<Sayfa title="Platform Kiralama Bölgeleri: İstanbul, Ankara, İzmir, Bursa, Adana | ACR Platform" description="İstanbul Anadolu ve Avrupa, Ankara, İzmir, Bursa ve Adana makine parklarından Türkiye geneli kiralık platform." izler={[['Bölgeler', '/bolgeler/']]}>
+  <div class="wrap sayfabas"><h1>Hizmet bölgeleri</h1><p class="alt">Beş ildeki makine parkımızdan Türkiye’nin her yerine kiralık platform gönderiyoruz.</p></div>
+  <div class="wrap sec kutular" style="padding-top:0">{BOLGELER.map((b) => <a class="kutu" href={`/bolgeler/${b.slug}/`}><h2 style="font-size:1.4rem">{b.ad} platform kiralama</h2><p class="alt">{b.giris}</p></a>)}</div>
+  <Cagri />
+</Sayfa>

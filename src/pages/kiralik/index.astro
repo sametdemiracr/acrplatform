@@ -1,0 +1,13 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import Liste from '../../components/Liste.astro';
+import Cagri from '../../components/Cagri.astro';
+import { URUNLER, urunUrl } from '../../data/urunler.js';
+import { SITE } from '../../data/site.js';
+const schema = [{ '@type': 'ItemList', itemListElement: URUNLER.map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.ad, url: SITE.url + urunUrl(u) })) }];
+---
+<Sayfa title="Kiralık Personel Yükseltici Platformlar | ACR Platform" description={`${URUNLER.length} kiralık platform ve telehandler modeli. Yükseklik, makine tipi ve enerjiye göre filtreleyin, listenizi oluşturup teklif isteyin.`} izler={[['Kiralık platformlar', '/kiralik/']]} schema={schema}>
+  <div class="wrap sayfabas"><h1>Kiralık platformlar</h1><p class="alt">Yüksekliğe, tipe ve enerjiye göre süzün. Beğendiklerinizi listeye ekleyip tek seferde teklif isteyin.</p></div>
+  <div class="wrap sec" style="padding-top:0"><Liste urunler={URUNLER} kategoriSecimi /></div>
+  <Cagri />
+</Sayfa>

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Cagri from '../components/Cagri.astro';
+import foto from '../assets/foto/teleskopik-platform.jpg';
+import { SITE } from '../data/site.js';
+const schema = [{ '@type': 'Service', name: 'Platform operatör eğitimi (IPAF)', serviceType: 'Operatör eğitimi', provider: { '@id': `${SITE.url}/#firma` }, areaServed: 'Türkiye' }];
+---
+<Sayfa title="IPAF ve Platform Operatör Eğitimi | ACR Platform" description="Personel yükseltici platform kullanacak ekipler için IPAF ve operatör eğitimi. Tarih ve katılımcı bilgisi için talep oluşturun." izler={[['Operatör eğitimi', '/egitim/']]} schema={schema}>
+  <div class="wrap sayfabas"><h1>Platform operatör eğitimi</h1><p>Kiraladığınız makineyi kullanacak ekibin eğitimli olması, iş güvenliğinin ilk şartıdır. Rent Rise, deneyimli operatörlere yönelik IPAF eğitimleri dahil operatör eğitimleri verir.</p></div>
+  <div class="wrap sec iki" style="padding-top:0">
+    <div>
+      <h2>Uluslararası tanınırlık</h2>
+      <p>Rent Rise, International Awards for Powered Access (IAPA) 2026 kapsamında “IPAF Yılın Eğitim Merkezi” kategorisinde kısa listeye kaldı. Eğitmenimiz Nazım Taban da “IPAF Yılın Eğitim Eğitmeni” kategorisinde kısa listede yer aldı.</p>
+      <h2 style="margin-top:32px">Talep için bildirin</h2>
+      <ul class="satirlar"><li>Katılımcı sayısı</li><li>Kullanılacak makine tipleri (makaslı, bomlu, örümcek vb.)</li><li>Bulunduğunuz il ve uygun tarihler</li></ul>
+      <p style="margin-top:24px"><a class="btn amber" href="/teklif/">Eğitim talebi oluştur</a></p>
+    </div>
+    <Image src={foto} alt="Emniyet kemerli iki operatör platform sepetinde" widths={[480, 800, 1100]} sizes="(max-width:860px) 100vw, 600px" loading="eager" />
+  </div>
+  <Cagri />
+</Sayfa>

@@ -1,0 +1,7 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import metin from '../data/kvkk.html?raw';
+---
+<Sayfa title="KVKK Aydınlatma Metni | ACR Platform" description="Kişisel verilerin korunması aydınlatma metni." noindex>
+  <div class="wrap sec"><div class="yazi"><h1 style="font-size:2rem">KVKK aydınlatma metni</h1><Fragment set:html={metin} /></div></div>
+</Sayfa>

@@ -1,0 +1,21 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import Cagri from '../../components/Cagri.astro';
+import { YAZILAR } from '../../data/rehber.js';
+import { SITE } from '../../data/site.js';
+export const getStaticPaths = () => YAZILAR.map((y) => ({ params: { yazi: y.slug }, props: { y } }));
+const { y } = Astro.props;
+const schema = [{ '@type': 'Article', headline: y.baslik, description: y.ozet, datePublished: y.tarih, dateModified: y.tarih, inLanguage: 'tr-TR', author: { '@id': `${SITE.url}/#firma` }, publisher: { '@id': `${SITE.url}/#firma` }, mainEntityOfPage: `${SITE.url}/rehber/${y.slug}/` }];
+---
+<Sayfa title={`${y.baslik} | ACR Platform`} description={y.ozet} izler={[['Rehber', '/rehber/'], [y.baslik, `/rehber/${y.slug}/`]]} schema={schema}>
+  <article class="wrap sec" style="padding-top:8px">
+    <div class="yazi">
+      <h1 style="font-size:clamp(2rem,4.4vw,3rem);margin-top:24px">{y.baslik}</h1>
+      <p class="cevap">{y.cevap}</p>
+      {y.bolumler.map(([h, p]) => <section><h2>{h}</h2>{p.length > 1 ? <ul>{p.map((x) => <li>{x}</li>)}</ul> : <p>{p[0]}</p>}</section>)}
+      <h2>Devamı</h2>
+      <ul>{YAZILAR.filter((x) => x.slug !== y.slug).map((x) => <li><a href={`/rehber/${x.slug}/`}>{x.baslik}</a></li>)}</ul>
+    </div>
+  </article>
+  <Cagri />
+</Sayfa>

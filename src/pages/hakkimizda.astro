@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Cagri from '../components/Cagri.astro';
+import foto from '../assets/foto/tesis.jpg';
+import { SITE } from '../data/site.js';
+import { URUNLER } from '../data/urunler.js';
+---
+<Sayfa title="Hakkımızda | ACR Platform – Rent Rise" description="ACR Platform ve Makina Kiralama A.Ş.: 2003’ten bu yana Rent Rise markasıyla personel yükseltici platform kiralama." izler={[['Hakkımızda', '/hakkimizda/']]}>
+  <div class="wrap sayfabas"><h1>Yüksekte çalışmanın kiralama ortağı</h1><p>{SITE.unvan}, Rent Rise markasıyla {SITE.kurulus} yılından bu yana personel yükseltici platform kiralama alanında uzmanlaşmıştır.</p></div>
+  <div class="wrap"><Image src={foto} alt="Rent Rise Tuzla tesisi ve platform filosu" widths={[640, 1000, 1680]} sizes="(max-width:1280px) 100vw, 1240px" style="border-radius:10px;width:100%" loading="eager" /></div>
+  <div class="wrap sec iki">
+    <ul class="satirlar">
+      <li><b>Makine parkı.</b> Bu sitede {URUNLER.length} farklı model; bakımları düzenli yapılan temiz ve sağlam makineler.</li>
+      <li><b>Uzmanlık.</b> Yalnız platform sektörüne yapılan yatırım ve deneyimli kadro.</li>
+      <li><b>Hizmet ağı.</b> İstanbul’da iki, Ankara, İzmir, Bursa ve Adana’da birer makine parkı.</li>
+      <li><b>Referans alanları.</b> Büyük inşaat firmaları, AVM’ler, enerji santralleri, endüstriyel tesisler ve havalimanları.</li>
+      <li><b>ERP ile takip.</b> Kiralama, satış sonrası hizmet ve finans süreçleri tek yazılımda yürür.</li>
+    </ul>
+    <div>
+      <h2>Misyon</h2><p>Pazarı ve gelişmeleri yakından izleyen dinamik ekibimizle müşterilerimizle etkin iletişim kurmak ve onlara en yüksek faydayı sağlamak.</p>
+      <h2>Vizyon</h2><p>Müşterilerimiz ve çözüm ortaklarımızla kurduğumuz güven içinde sürekli öğrenen, yenilenen ve ilkleri gerçekleştiren bir kurum olmak.</p>
+      <p><a href={SITE.anaSite} rel="me">Rent Rise kurumsal sitesi: rentrise.com.tr</a></p>
+    </div>
+  </div>
+  <Cagri />
+</Sayfa>

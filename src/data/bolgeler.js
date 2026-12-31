@@ -1,0 +1,17 @@
+export const BOLGELER = [
+  { slug: 'istanbul', ad: 'İstanbul', giris: 'İstanbul’da Anadolu yakasında Tuzla merkez, Avrupa yakasında İkitelli olmak üzere iki noktadan platform çıkışı yapıyoruz. Köprü geçişine takılmadan, şantiyenize yakın depodan nakliye planlanır.',
+    cevre: ['Tuzla, Orhanlı ve Gebze yönündeki organize sanayi bölgeleri', 'Pendik, Kartal, Ümraniye ve Ataşehir', 'Başakşehir, İkitelli, Esenyurt ve Beylikdüzü', 'Arnavutköy ve havalimanı çevresi'],
+    isler: 'Yüksek katlı cephe, AVM ve ofis atriumu, lojistik depo ve sanayi tesisi bakımı.', ek: 'Dar sokaklı ilçelerde nakliye aracının yanaşma koşullarını talep sırasında belirtmeniz gün kaybını önler.' },
+  { slug: 'ankara', ad: 'Ankara', giris: 'Ankara şubemiz OSTİM’dedir. Organize sanayi bölgelerindeki tesis bakımlarından kent merkezindeki kamu ve ofis yapılarına kadar platform kiralama hizmeti veriyoruz.',
+    cevre: ['OSTİM ve İvedik', 'Sincan ve Başkent organize sanayi bölgeleri', 'Çankaya, Söğütözü ve Eskişehir Yolu', 'Akyurt ve Kazan sanayi aksı'],
+    isler: 'Fabrika çatı ve tesisat işleri, kamu yapıları, savunma sanayi tesisleri, cephe montajı.', ek: 'Kış aylarında açık sahada çalışacak akülü makinelerde şarj noktası ve gece park yerini planlayın.' },
+  { slug: 'izmir', ad: 'İzmir', giris: 'İzmir şubemiz Kemalpaşa Ulucak’tadır. Ege’deki sanayi tesisi, liman, rüzgâr ve güneş enerjisi projeleri için kiralık platform sağlıyoruz.',
+    cevre: ['Kemalpaşa organize sanayi bölgesi', 'Çiğli Atatürk OSB', 'Aliağa sanayi ve liman bölgesi', 'Torbalı, Gaziemir ve Bornova'],
+    isler: 'Tesis duruş bakımları, depo ve raf montajı, liman yapıları, otel cephe bakımı.', ek: 'Kıyı ve açık sahalarda rüzgâr hızı çalışma sınırını belirler; işinizi takvimlerken hava durumunu hesaba katın.' },
+  { slug: 'bursa', ad: 'Bursa', giris: 'Bursa şubemiz Nilüfer Demirci’dedir. Otomotiv, tekstil ve makine sanayisinin yoğun olduğu bölgede hat duruşlarına göre planlı kiralama yapıyoruz.',
+    cevre: ['Nilüfer ve Bursa OSB', 'Demirtaş ve DOSAB', 'Gemlik ve serbest bölge', 'İnegöl ve Mustafakemalpaşa'],
+    isler: 'Üretim hattı üzeri tesisat, boyahane ve çatı bakımı, depo montajı.', ek: 'Kapalı üretim alanında çalışacaksanız emisyonsuz, iz bırakmayan lastikli akülü modeli talep edin.' },
+  { slug: 'adana', ad: 'Adana', giris: 'Adana şubemiz Seyhan’dadır. Çukurova’daki sanayi, enerji ve tarım tesislerine makaslı, eklemli ve teleskopik platform kiralıyoruz.',
+    cevre: ['Hacı Sabancı OSB', 'Seyhan ve Yüreğir', 'Ceyhan enerji ve sanayi bölgesi', 'Mersin ve Tarsus yönü'],
+    isler: 'Silo ve tesis bakımı, enerji santrali işleri, çelik yapı montajı.', ek: 'Yaz sıcağında yüksekte çalışma süresini ve mola planını işin süresine ekleyin.' },
+];

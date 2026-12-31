@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { gorsel, urunUrl, sayi } from '../data/urunler.js';
+import { kategori } from '../data/kategoriler.js';
+const { u } = Astro.props;
+const k = kategori(u.kategori);
+---
+<article class="kart" data-h={u.h} data-kat={u.kategori} data-enerji={u.enerji}>
+  <a class="gorsel" href={urunUrl(u)} tabindex="-1" aria-hidden="true">
+    <Image src={gorsel(u.gorseller[0])} alt="" widths={[240, 360, 560]} sizes="(max-width:760px) 45vw, 290px" />
+  </a>
+  <div class="ic">
+    <div><h3><a href={urunUrl(u)}>{u.ad}</a></h3><span class="tur">Kiralık {k.ad.toLocaleLowerCase('tr-TR')}{u.enerji && `, ${u.enerji.toLocaleLowerCase('tr-TR')}`}</span></div>
+    <dl>
+      <div><dt>Çalışma yük.</dt><dd>{sayi(u.h)} m</dd></div>
+      {u.kg && <div><dt>Kapasite</dt><dd>{sayi(u.kg)} kg</dd></div>}
+    </dl>
+    <button class="btn" type="button" data-ekle={u.slug} aria-pressed="false">Listeye ekle</button>
+  </div>
+</article>

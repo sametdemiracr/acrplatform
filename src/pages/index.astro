@@ -1,0 +1,107 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Kart from '../components/Kart.astro';
+import Sss from '../components/Sss.astro';
+import Cagri from '../components/Cagri.astro';
+import { KATEGORILER } from '../data/kategoriler.js';
+import { URUNLER } from '../data/urunler.js';
+import { BOLGELER } from '../data/bolgeler.js';
+import { SSS } from '../data/sss.js';
+import { YAZILAR } from '../data/rehber.js';
+import hero from '../assets/foto/filo-eklemli.jpg';
+import saha from '../assets/foto/tesis.jpg';
+const fotolar = import.meta.glob('../assets/foto/*-platform.jpg', { eager: true, import: 'default' });
+const th = import.meta.glob('../assets/foto/telehandler.jpg', { eager: true, import: 'default' });
+const foto = (s) => fotolar[`../assets/foto/${s}.jpg`] ?? th[`../assets/foto/${s}.jpg`];
+const one = ['compact-12', 'compact-10dx', 'ha-15-ip', 'ha-20-px', 'h-28-tj', 'star-10', 'teupen-leo30t', 'htl-3617'].map((s) => URUNLER.find((u) => u.slug === s));
+const enY = Math.floor(Math.max(...URUNLER.map((u) => u.h)));
+const schema = [{ '@type': 'FAQPage', mainEntity: SSS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }];
+---
+<Sayfa title="Platform Kiralama | Kiralık Makaslı, Eklemli Platform – ACR Platform" description={`Kiralık makaslı, eklemli, teleskopik, örümcek platform ve telehandler. ${URUNLER.length} model, ${enY} metreye kadar. İstanbul, Ankara, İzmir, Bursa ve Adana’dan Türkiye geneli kiralama.`} schema={schema}>
+  <section class="hero koyu">
+    <div class="metin">
+      <h1>Kiralık platform,<br /><em>işiniz kadar.</em></h1>
+      <p class="alt" style="max-width:52ch">Makaslı, eklemli, teleskopik, dikey ve örümcek platform ile telehandler kiralama. Günlük işten uzun dönem projeye, beş ildeki makine parkımızdan sahanıza.</p>
+      <form class="sorgu" action="/kiralik/" method="get">
+        <div><label for="h">Çalışma yüksekliği <output id="hc" for="h">12 m</output></label><input id="h" name="h" type="range" min="5" max={enY} value="12" /></div>
+        <div><label for="en">Enerji</label><select id="en" name="enerji"><option value="">Fark etmez</option><option value="Akülü">Akülü (iç mekân)</option><option value="Dizel">Dizel (dış mekân)</option><option value="Çift Enerjili">Çift enerjili</option></select></div>
+        <button class="btn amber" type="submit">Makineleri göster</button>
+      </form>
+    </div>
+    <div class="foto"><Picture src={hero} formats={['avif']} fallbackFormat="webp" quality={45} alt="Sıralanmış Rent Rise kiralık eklemli platform filosu" widths={[480, 720, 960, 1280, 1680]} sizes="(max-width:860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="bas"><h2>Hangi iş, hangi makine?</h2><a class="btn" href="/kiralik/">{URUNLER.length} modelin tümü</a></div>
+      <div class="katlar">
+        {KATEGORILER.map((k) => {
+          const l = URUNLER.filter((u) => u.kategori === k.slug);
+          return (
+            <a class="kat" href={`/kiralik/${k.slug}/`}>
+              <Image src={foto(k.slug)} alt={`${k.ad} sahada`} widths={[360, 640, 900]} sizes="(max-width:520px) 100vw, (max-width:960px) 50vw, 310px" />
+              <span><h3>{k.cogul}</h3><small>{k.kisa}</small><b>{l.length} model, {Math.floor(Math.max(...l.map((u) => u.h)))} m’ye kadar</b></span>
+            </a>
+          );
+        })}
+        <a class="kat" href="/rehber/hangi-platform-secilmeli/" style="background:var(--amber);color:var(--ink)"><span style="background:none"><h3>Emin değil misiniz?</h3><small style="color:var(--ink)">5 soruda doğru makineyi bulun.</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="bas"><h2>Sık kiralanan modeller</h2></div>
+      <div class="urunler">{one.map((u) => <Kart u={u} />)}</div>
+    </div>
+  </section>
+
+  <section class="sec koyu">
+    <div class="wrap">
+      <h2>Kiralama nasıl işler?</h2>
+      <ol class="adimlar" style="margin-top:36px">
+        <li><h3>Listenizi oluşturun</h3><p class="alt">Modelleri listeye ekleyin veya yalnız yükseklik ve işi yazın. Tarih ve ili belirtin.</p></li>
+        <li><h3>Teklifinizi alın</h3><p class="alt">Uzmanımız makineyi doğrular, gerekirse sahada keşif yapar; süre ve nakliyeyi içeren teklifi iletir.</p></li>
+        <li><h3>Makine sahada</h3><p class="alt">Bakımlı makine en yakın parkımızdan gelir. Kiralama boyunca servis ve danışmanlık desteği sürer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap iki">
+      <div>
+        <h2>2003’ten beri yalnız platform.</h2>
+        <p>Rent Rise, personel yükseltici platform kiralamada uzmanlaşmış bir filodur. İnşaat firmaları, AVM’ler, enerji santralleri, sanayi tesisleri ve havalimanı projelerine hizmet verir.</p>
+        <ul class="satirlar">
+          <li><b>Kısa, orta ve uzun dönem.</b> Makine sayısını projenin temposuna göre artırın veya azaltın.</li>
+          <li><b>İlk yatırım yok.</b> Bakım, depolama ve sigorta yükü sizde kalmaz.</li>
+          <li><b>Operatör eğitimi.</b> <a href="/egitim/">IPAF ve operatör eğitimleriyle</a> ekibiniz güvenle çalışır.</li>
+        </ul>
+      </div>
+      <Image src={saha} alt="Rent Rise tesisi ve platform filosu" widths={[480, 720, 1100]} sizes="(max-width:860px) 100vw, 600px" />
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Size en yakın makine parkı</h2>
+      <div class="kutular bes" style="margin-top:28px">
+        {BOLGELER.map((b) => <a class="kutu" href={`/bolgeler/${b.slug}/`}><h3>{b.ad} platform kiralama</h3><p class="alt">{b.isler}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap iki">
+      <div><h2>Sık sorulanlar</h2><Sss sorular={SSS} /></div>
+      <div><h2>Kiralamadan önce okuyun</h2><ul class="satirlar">{YAZILAR.map((y) => <li><a href={`/rehber/${y.slug}/`}><b>{y.baslik}</b></a><br /><span class="alt">{y.ozet}</span></li>)}</ul></div>
+    </div>
+  </section>
+  <Cagri />
+</Sayfa>
+<script>
+  const h = document.getElementById('h') as HTMLInputElement, o = document.getElementById('hc')!;
+  const g = () => (o.textContent = `${h.value} m`);
+  h.addEventListener('input', g); g();
+</script>

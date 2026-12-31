@@ -1,0 +1,26 @@
+---
+import Sayfa from '../../../layouts/Sayfa.astro';
+import Liste from '../../../components/Liste.astro';
+import Cagri from '../../../components/Cagri.astro';
+import { KATEGORILER } from '../../../data/kategoriler.js';
+import { URUNLER, urunUrl, sayi } from '../../../data/urunler.js';
+import { BOLGELER } from '../../../data/bolgeler.js';
+import { SITE } from '../../../data/site.js';
+export const getStaticPaths = () => KATEGORILER.map((k) => ({ params: { kategori: k.slug }, props: { k } }));
+const { k } = Astro.props;
+const l = URUNLER.filter((u) => u.kategori === k.slug);
+const min = sayi(Math.min(...l.map((u) => u.h))), max = sayi(Math.max(...l.map((u) => u.h)));
+const schema = [
+  { '@type': 'Service', name: k.baslik, serviceType: `${k.ad} kiralama`, provider: { '@id': `${SITE.url}/#firma` }, areaServed: BOLGELER.map((b) => b.ad) },
+  { '@type': 'ItemList', itemListElement: l.map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.ad, url: SITE.url + urunUrl(u) })) },
+];
+---
+<Sayfa title={`${k.baslik} | ${min}–${max} m | ACR Platform`} description={`${k.baslik}: ${l.length} model, ${min}–${max} m çalışma yüksekliği. ${k.kisa} Türkiye geneli kiralama, teklif alın.`} izler={[['Kiralık platformlar', '/kiralik/'], [k.cogul, `/kiralik/${k.slug}/`]]} schema={schema}>
+  <div class="wrap sayfabas"><h1>{k.baslik}</h1><p>{k.giris}</p><p class="alt"><b>{l.length} model</b>, {min} ile {max} metre çalışma yüksekliği.</p></div>
+  <div class="wrap"><Liste urunler={l} /></div>
+  <div class="wrap sec iki">
+    <div><h2>Nerede kullanılır?</h2><ul class="satirlar">{k.ne.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>Kiralamadan önce</h2><p>{k.dikkat}</p><p><a href="/rehber/hangi-platform-secilmeli/">Platform seçim rehberini okuyun</a></p></div>
+  </div>
+  <Cagri />
+</Sayfa>

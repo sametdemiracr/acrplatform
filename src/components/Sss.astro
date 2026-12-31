@@ -1,0 +1,4 @@
+---
+const { sorular } = Astro.props;
+---
+<div>{sorular.map(([s, c]) => <details><summary>{s}</summary><p>{c}</p></details>)}</div>
