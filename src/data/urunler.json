@@ -21,11 +21,10 @@
    "agirlik": "360"
   },
   "gorseller": [
-   "quick-up-9-dc-1.jpg",
-   "quick-up-9-dc-2.jpg",
-   "quick-up-9-dc-3.jpg",
-   "quick-up-9-dc-4.jpg",
-   "quick-up-9-dc-5.jpg"
+   "quick-up-9-dc-h1.jpg",
+   "quick-up-9-dc-h2.jpg",
+   "quick-up-9-dc-h3.jpg",
+   "quick-up-9-dc-h4.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/QUICKUP_TR.pdf"
@@ -54,9 +53,10 @@
    "agirlik": "415"
   },
   "gorseller": [
-   "quick-up-12-dc-1.jpg",
-   "quick-up-12-dc-2.jpg",
-   "quick-up-12-dc-3.jpg"
+   "quick-up-12-dc-h1.jpg",
+   "quick-up-12-dc-h2.jpg",
+   "quick-up-12-dc-h3.jpg",
+   "quick-up-12-dc-h4.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/QUICKUP_TR.pdf"
@@ -147,10 +147,9 @@
    "agirlik": "810"
   },
   "gorseller": [
-   "star-6-1.png",
-   "star-6-2.jpg",
-   "star-6-3.jpg",
-   "star-6-4.jpg"
+   "star-6-h1.jpg",
+   "star-6-h2.jpg",
+   "star-6-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/STAR6_TR.pdf",
@@ -213,10 +212,9 @@
    "agirlik": "2735"
   },
   "gorseller": [
-   "star-10-1.png",
-   "star-10-2.jpg",
-   "star-10-3.jpg",
-   "star-10-4.jpg"
+   "star-10-h1.jpg",
+   "star-10-h2.jpg",
+   "star-10-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/STAR8-10_TR.pdf",
@@ -281,7 +279,9 @@
    "agirlik": "7040"
   },
   "gorseller": [
-   "ha-12-cj-1.png"
+   "ha-12-cj-h1.jpg",
+   "ha-12-cj-h2.jpg",
+   "ha-12-cj-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/HA12CJ_TR.pdf",
@@ -475,7 +475,9 @@
    "agirlik": "9600"
   },
   "gorseller": [
-   "ha20-rtj-pro-1.jpg"
+   "ha20-rtj-pro-h1.jpg",
+   "ha20-rtj-pro-h2.jpg",
+   "ha20-rtj-pro-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/HA20RTJPRO_TR.pdf",
@@ -572,7 +574,8 @@
    "agirlik": "15500"
   },
   "gorseller": [
-   "ha26-rtj-pro-2-1.jpg"
+   "ha26-rtj-pro-2-h1.jpg",
+   "ha26-rtj-pro-2-h2.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/HA26RTJPRO_TR-1.pdf",
@@ -603,7 +606,9 @@
    "agirlik": "23100"
   },
   "gorseller": [
-   "ha-41rtj-pro-1.png"
+   "ha-41rtj-pro-h1.jpg",
+   "ha-41rtj-pro-h2.jpg",
+   "ha-41rtj-pro-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/HA41RTJPRO_TR-1.pdf",
@@ -697,11 +702,8 @@
    "agirlik": "1370"
   },
   "gorseller": [
-   "optimum-8-1.jpg",
-   "optimum-8-2.jpg",
-   "optimum-8-3.jpg",
-   "optimum-8-4.jpg",
-   "optimum-8-5.jpg"
+   "optimum-8-h1.jpg",
+   "optimum-8-h2.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/OPTIMUM8_TR.pdf",
@@ -802,9 +804,9 @@
    "agirlik": "2440"
   },
   "gorseller": [
-   "compact-10-1.jpg",
-   "compact-10-2.jpg",
-   "compact-10-3.jpg"
+   "compact-10-h1.jpg",
+   "compact-10-h2.jpg",
+   "compact-10-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/COMPACT_8W_10_12_TR.pdf",
@@ -836,9 +838,9 @@
    "agirlik": "3440"
   },
   "gorseller": [
-   "compact-10dx-1.jpg",
-   "compact-10dx-2.jpg",
-   "compact-10dx-3.jpg"
+   "compact-10dx-h1.jpg",
+   "compact-10dx-h2.jpg",
+   "compact-10dx-h3.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/COMPACT10_12_DX_TR.pdf",
@@ -870,9 +872,10 @@
    "agirlik": "2940"
   },
   "gorseller": [
-   "compact-12-1.jpg",
-   "compact-12-2.jpg",
-   "compact-12-3.jpg"
+   "compact-12-h1.jpg",
+   "compact-12-h2.jpg",
+   "compact-12-h3.jpg",
+   "compact-12-h4.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2024/03/COMPACT_8W_10_12_TR.pdf",
@@ -936,9 +939,8 @@
    "agirlik": "4110"
   },
   "gorseller": [
-   "compact-12dx-1.jpg",
-   "compact-12dx-2.jpg",
-   "compact-12dx-3.jpg"
+   "compact-12dx-h1.jpg",
+   "compact-12dx-h2.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/COMPACT10_12_DX_TR_1.pdf",
@@ -1576,7 +1578,8 @@
    "agirlik": "21400"
   },
   "gorseller": [
-   "ht43rtj-pro-1.png"
+   "ht43rtj-pro-h1.jpg",
+   "ht43rtj-pro-h2.jpg"
   ],
   "pdf": [
    "https://rentrise.com.tr/wp-content/uploads/2023/11/HT43RTJPRO-TR.pdf",
