@@ -19,7 +19,7 @@ const schema = [
 <Sayfa title={`${k.baslik} | ${min}–${max} m | ACR Platform`} description={`${k.baslik}: ${l.length} model, ${min}–${max} m çalışma yüksekliği. ${k.kisa} Türkiye geneli kiralama, teklif alın.`} izler={[['Kiralık platformlar', '/kiralik/'], [k.cogul, `/kiralik/${k.slug}/`]]} schema={schema}>
   <Bas baslik={`${k.baslik}`} dekupe={k.slug} alt={k.baslik} etiket={`${max} m’ye kadar`}><p>{k.giris}</p><p class="alt"><b>{l.length} model</b>, {min} ile {max} metre çalışma yüksekliği.</p>
   </Bas>
-  <div class="wrap"><Liste urunler={l} /></div>
+  <Liste urunler={l} secili={k.slug} />
   <div class="wrap sec iki">
     <div><h2>Nerede kullanılır?</h2><ul class="satirlar">{k.ne.map((x) => <li>{x}</li>)}</ul></div>
     <div><h2>Kiralamadan önce</h2><p>{k.dikkat}</p><p><a href="/rehber/hangi-platform-secilmeli/">Platform seçim rehberini okuyun</a></p></div>

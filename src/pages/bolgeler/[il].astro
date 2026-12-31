@@ -1,9 +1,12 @@
 ---
-import Bas from '../../components/Bas.astro';
+import { Image } from 'astro:assets';
 import Sayfa from '../../layouts/Sayfa.astro';
+import Bas from '../../components/Bas.astro';
 import Cagri from '../../components/Cagri.astro';
+import Ikon from '../../components/Ikon.astro';
+import Tipler from '../../components/Tipler.astro';
+import saha from '../../assets/foto/saha-genis.jpg';
 import { BOLGELER } from '../../data/bolgeler.js';
-import { KATEGORILER } from '../../data/kategoriler.js';
 import { SITE, SUBELER, telLink } from '../../data/site.js';
 export const getStaticPaths = () => BOLGELER.map((b) => ({ params: { il: b.slug }, props: { b } }));
 const { b } = Astro.props;
@@ -11,21 +14,41 @@ const subeler = SUBELER.filter((s) => s.slug === b.slug);
 const schema = [{ '@type': 'Service', name: `${b.ad} platform kiralama`, serviceType: 'Personel yükseltici platform kiralama', areaServed: { '@type': 'City', name: b.ad }, provider: { '@id': `${SITE.url}/#firma` } }];
 ---
 <Sayfa title={`${b.ad} Platform Kiralama | Kiralık Makaslı ve Eklemli Platform`} description={`${b.ad} kiralık platform: makaslı, eklemli, teleskopik, örümcek platform ve telehandler. ${subeler.map((s) => s.tel).join(', ')}`} izler={[['Bölgeler', '/bolgeler/'], [b.ad, `/bolgeler/${b.slug}/`]]} schema={schema}>
-  <Bas baslik={`${b.ad} platform kiralama`} dekupe="eklemli-platform" alt={`${b.ad} kiralık eklemli platform`}><p>{b.giris}</p>
+  <Bas baslik={`${b.ad} platform kiralama`} dekupe="eklemli-platform" alt={`${b.ad} kiralık eklemli platform`}>
+    <p>{b.giris}</p>
+    <p class="dugmeler"><a class="btn amber" href="/teklif/">Teklif iste</a><a class="btn" href={telLink(subeler[0].tel)}><Ikon ad="tel" /> {subeler[0].tel}</a></p>
   </Bas>
-  <div class="wrap iki">
-    <div>
-      {subeler.map((s) => (
-        <div class="kutu" style="margin-bottom:14px"><h2 style="font-size:1.25rem">{s.ad} şubesi</h2><p>{s.adres}, {s.il}</p>
-          <p><a href={telLink(s.tel)}><b>{s.tel}</b></a><br /><a href={`mailto:${s.eposta}`}>{s.eposta}</a></p>
-          <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Rent Rise ${s.adres} ${s.il}`)}`} rel="noopener">Haritada aç</a></p></div>
-      ))}
+
+  <div class="wrap subeler">
+    {subeler.map((s) => (
+      <div class="sube koyu">
+        <span class="rozet"><Ikon ad="konum" /> Makine parkı</span>
+        <h2>{s.ad} şubesi</h2>
+        <p class="alt">{s.adres}, {s.il}</p>
+        <a class="numara" href={telLink(s.tel)}>{s.tel}</a>
+        <p><a href={`mailto:${s.eposta}`}>{s.eposta}</a></p>
+        <a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Rent Rise ${s.adres} ${s.il}`)}`} rel="noopener">Haritada aç</a>
+      </div>
+    ))}
+    <div class="alan">
+      <h2>Hizmet verdiğimiz bölgeler</h2>
+      <ul class="alanlar">{b.cevre.map((c) => <li><Ikon ad="konum" /> {c}</li>)}</ul>
     </div>
-    <div><h2>Hizmet verdiğimiz bölgeler</h2><ul class="satirlar">{b.cevre.map((c) => <li>{c}</li>)}</ul></div>
   </div>
-  <div class="wrap sec iki">
-    <div><h2>{b.ad}’da sık yapılan işler</h2><p>{b.isler}</p><p>{b.ek}</p></div>
-    <div><h2>Kiralık makine tipleri</h2><ul class="satirlar">{KATEGORILER.map((k) => <li><a href={`/kiralik/${k.slug}/`}><b>{k.baslik}</b></a><br /><span class="alt">{k.kisa}</span></li>)}</ul></div>
-  </div>
+
+  <section class="sec">
+    <div class="wrap iki orta">
+      <Image src={saha} alt={`${b.ad} şantiyesinde kiralık platform`} widths={[480, 800, 1100]} sizes="(max-width:860px) 100vw, 600px" />
+      <div>
+        <h2>{b.ad}’da sık yapılan işler</h2>
+        <p>{b.isler}</p>
+        <p class="cevap">{b.ek}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec beyaz">
+    <div class="wrap"><h2 style="margin-bottom:28px">Kiralık makine tipleri</h2><Tipler /></div>
+  </section>
   <Cagri />
 </Sayfa>

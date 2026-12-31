@@ -1,43 +1,72 @@
 ---
-// Filtreli ürün listesi. Tüm ürünler sunucuda basılır; filtre yalnızca gizler.
+// Sol menülü ürün listesi. Tüm ürünler sunucuda basılır; filtre yalnızca gizler ve sıralar.
 import Kart from './Kart.astro';
-import { KATEGORILER } from '../data/kategoriler.js';
-const { urunler, kategoriSecimi = false } = Astro.props;
+import KategoriMenu from './KategoriMenu.astro';
+import { SITE } from '../data/site.js';
+const { urunler, secili } = Astro.props;
+const enY = Math.ceil(Math.max(...urunler.map((u) => u.h)));
+const enerjiler = ['Akülü', 'Dizel', 'Çift Enerjili'].filter((e) => urunler.some((u) => u.enerji === e));
+const kapasiteler = [200, 230, 300, 450, 600, 1000].filter((n) => urunler.some((u) => u.kg >= n));
 ---
-<form class="filtre" data-filtre>
-  <label>En az çalışma yüksekliği
-    <select name="h"><option value="">Tümü</option>{[6, 8, 10, 12, 14, 16, 18, 20, 22, 26, 30, 40].map((n) => <option value={n}>{n} m ve üzeri</option>)}</select>
-  </label>
-  {kategoriSecimi && <label>Makine tipi<select name="kat"><option value="">Tümü</option>{KATEGORILER.map((k) => <option value={k.slug}>{k.ad}</option>)}</select></label>}
-  <label>Enerji<select name="enerji"><option value="">Tümü</option><option>Akülü</option><option>Dizel</option><option>Çift Enerjili</option></select></label>
-</form>
-<p class="alt" data-adet aria-live="polite">{urunler.length} model</p>
-<div class="urunler">{urunler.map((u) => <Kart u={u} />)}</div>
-<p data-bos hidden>Bu ölçütlerde model yok. Filtreyi genişletin veya <a href="/teklif/">ihtiyacınızı yazın</a>.</p>
+<div class="wrap duzen">
+  <aside class="yan">
+    <button class="btn yan-ac" type="button" aria-expanded="false" aria-controls="yan-ic">Filtrele ve kategoriler</button>
+    <div class="yan-ic" id="yan-ic">
+      <form class="panel" data-filtre role="search">
+        <div class="panel-bas"><h2>Filtrele</h2><button type="reset">Temizle</button></div>
+        <label class="alan-f">Model ara<input type="search" name="q" placeholder="Örn. Compact 12" autocomplete="off" /></label>
+        <label class="alan-f">En az çalışma yüksekliği <output data-hc>Tümü</output><input type="range" name="h" min="0" max={enY} step="1" value="0" /></label>
+        <fieldset>
+          <legend>Enerji</legend>
+          <div class="secim">
+            <label><input type="radio" name="enerji" value="" checked /><span>Tümü</span></label>
+            {enerjiler.map((e) => <label><input type="radio" name="enerji" value={e} /><span>{e}</span></label>)}
+          </div>
+        </fieldset>
+        <label class="alan-f">En az kapasite<select name="kg"><option value="">Tümü</option>{kapasiteler.map((n) => <option value={n}>{n.toLocaleString('tr-TR')} kg ve üzeri</option>)}</select></label>
+      </form>
+      <div class="panel"><h2>Makine tipleri</h2><KategoriMenu secili={secili} /></div>
+      <div class="panel koyu yardim"><b>Doğru makineyi birlikte seçelim</b><a class="btn amber" href="/teklif/">Teklif iste</a><a href={`tel:${SITE.telHref}`}>{SITE.tel}</a></div>
+    </div>
+  </aside>
+  <div class="icerik">
+    <div class="arac">
+      <p data-adet aria-live="polite"><b>{urunler.length}</b> model</p>
+      <label>Sırala<select data-sirala><option value="">Önerilen</option><option value="h">Yükseklik: azdan çoğa</option><option value="-h">Yükseklik: çoktan aza</option><option value="-kg">Kapasite: çoktan aza</option></select></label>
+    </div>
+    <div class="urunler">{urunler.map((u) => <Kart u={u} />)}</div>
+    <p data-bos hidden class="cevap">Bu ölçütlerde model yok. Filtreyi genişletin veya <a href="/teklif/">ihtiyacınızı yazın</a>.</p>
+  </div>
+</div>
 <script>
   const f = document.querySelector('[data-filtre]') as HTMLFormElement;
-  const kartlar = [...document.querySelectorAll<HTMLElement>('.kart')];
+  const kutu = document.querySelector('.icerik .urunler')!;
+  const kartlar = [...kutu.querySelectorAll<HTMLElement>('.kart')];
+  const sirala = document.querySelector('[data-sirala]') as HTMLSelectElement;
+  const alan = (ad: string) => f.elements.namedItem(ad) as any;
+  const sade = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/[^a-z0-9çğıöşü]/g, '');
   const q = new URLSearchParams(location.search);
-  [...f.elements].forEach((el: any) => {
-    const v = q.get(el.name);
-    if (!v) return;
-    if (el.name === 'h') {
-      // listede olmayan bir değer geldiyse seçenek olarak ekle
-      if (![...el.options].some((o: any) => o.value === v) && Number(v) > 0) el.add(new Option(`${Number(v)} m ve üzeri`, v));
-    }
-    el.value = v;
-  });
+  if (Number(q.get('h')) > 0) alan('h').value = q.get('h');
+  if (q.get('enerji')) alan('enerji').value = q.get('enerji');
   const uygula = () => {
-    const d = new FormData(f), h = Number(d.get('h')), kat = d.get('kat'), en = d.get('enerji');
+    const d = new FormData(f), h = Number(d.get('h')), kg = Number(d.get('kg')), en = d.get('enerji'), ara = sade(String(d.get('q')));
     let n = 0;
     for (const k of kartlar) {
-      const ok = (!h || Number(k.dataset.h) >= h) && (!kat || k.dataset.kat === kat) && (!en || k.dataset.enerji === en);
+      const ok = (!h || Number(k.dataset.h) >= h) && (!kg || Number(k.dataset.kg) >= kg) && (!en || k.dataset.enerji === en) && (!ara || sade(k.dataset.ad!).includes(ara));
       k.hidden = !ok; if (ok) n++;
     }
-    document.querySelector('[data-adet]')!.textContent = `${n} model`;
+    document.querySelector('[data-hc]')!.textContent = h ? `${h} m` : 'Tümü';
+    document.querySelector('[data-adet]')!.innerHTML = `<b>${n}</b> model`;
     (document.querySelector('[data-bos]') as HTMLElement).hidden = n > 0;
   };
-  f.addEventListener('change', uygula);
+  sirala.addEventListener('change', () => {
+    const v = sirala.value, a = v.replace('-', ''), yon = v.startsWith('-') ? -1 : 1;
+    kutu.append(...(v ? [...kartlar].sort((x, y) => yon * (Number(x.dataset[a]) - Number(y.dataset[a]))) : kartlar));
+  });
+  f.addEventListener('input', uygula);
+  f.addEventListener('reset', () => setTimeout(uygula));
   f.addEventListener('submit', (e) => e.preventDefault());
   uygula();
+  const ac = document.querySelector('.yan-ac')!;
+  ac.addEventListener('click', () => ac.setAttribute('aria-expanded', String(document.querySelector('.yan')!.classList.toggle('acik'))));
 </script>

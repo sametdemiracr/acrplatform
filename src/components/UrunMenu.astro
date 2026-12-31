@@ -1,0 +1,59 @@
+---
+// Ürün sayfası sol menüsü: aynı tipteki modeller arasında arama ve geçiş.
+import { Image } from 'astro:assets';
+import KategoriMenu from './KategoriMenu.astro';
+import { URUNLER, gorsel, urunUrl, sayi } from '../data/urunler.js';
+import { kategori } from '../data/kategoriler.js';
+const { u } = Astro.props;
+const k = kategori(u.kategori);
+const l = URUNLER.filter((x) => x.kategori === u.kategori).sort((a, b) => a.h - b.h);
+const enerjiler = [...new Set(l.map((x) => x.enerji).filter(Boolean))];
+---
+<aside class="yan">
+  <button class="btn yan-ac" type="button" aria-expanded="false" aria-controls="yan-ic">Diğer modeller ve kategoriler</button>
+  <div class="yan-ic" id="yan-ic">
+    <div class="panel">
+      <h2>{k.cogul}</h2>
+      <label class="alan-f">Model ara<input type="search" data-ara placeholder="Model veya yükseklik" autocomplete="off" /></label>
+      {enerjiler.length > 1 && (
+        <div class="secim" data-enerjiler>
+          <label><input type="radio" name="me" value="" checked /><span>Tümü</span></label>
+          {enerjiler.map((e) => <label><input type="radio" name="me" value={e} /><span>{e}</span></label>)}
+        </div>
+      )}
+      <ul class="modeller">
+        {l.map((x) => (
+          <li data-ara={`${x.ad} ${sayi(x.h)} m`} data-enerji={x.enerji}>
+            <a href={urunUrl(x)} aria-current={x.slug === u.slug ? 'page' : undefined}>
+              <Image src={gorsel(x.gorseller[0])} alt="" width={96} height={96} fit="cover" />
+              <span><b>{x.ad}</b><small>{sayi(x.h)} m{x.kg ? ` · ${sayi(x.kg)} kg` : ''}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p data-yok hidden class="alt">Eşleşen model yok.</p>
+    </div>
+    <div class="panel"><h2>Makine tipleri</h2><KategoriMenu secili={u.kategori} /></div>
+  </div>
+</aside>
+<script>
+  const yan = document.querySelector('.yan')!;
+  const ara = yan.querySelector<HTMLInputElement>('input[data-ara]')!;
+  const satir = [...yan.querySelectorAll<HTMLElement>('.modeller li')];
+  const sade = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/[^a-z0-9çğıöşü]/g, '');
+  const uygula = () => {
+    const q = sade(ara.value), en = yan.querySelector<HTMLInputElement>('[name=me]:checked')?.value;
+    let n = 0;
+    for (const li of satir) {
+      li.hidden = !((!q || sade(li.dataset.ara!).includes(q)) && (!en || li.dataset.enerji === en));
+      if (!li.hidden) n++;
+    }
+    (yan.querySelector('[data-yok]') as HTMLElement).hidden = n > 0;
+  };
+  yan.addEventListener('input', uygula);
+  // seçili model listenin görünen kısmında olsun
+  const l = yan.querySelector<HTMLElement>('.modeller')!, s = l.querySelector<HTMLElement>('[aria-current]');
+  if (s) l.scrollTop += s.getBoundingClientRect().top - l.getBoundingClientRect().top - 80;
+  const ac = yan.querySelector('.yan-ac')!;
+  ac.addEventListener('click', () => ac.setAttribute('aria-expanded', String(yan.classList.toggle('acik'))));
+</script>

@@ -1,21 +1,52 @@
 ---
-import Bas from '../components/Bas.astro';
 import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
+import Bas from '../components/Bas.astro';
 import Cagri from '../components/Cagri.astro';
+import Ikon from '../components/Ikon.astro';
+import Tipler from '../components/Tipler.astro';
 import saha from '../assets/foto/saha.jpg';
+const hizmetler = [
+  ['takvim', 'Platform kiralama', 'Her modeli kısa, orta veya uzun dönem kiralayabilirsiniz. Uzun dönem projelerde farklı model ihtiyacınız yurt dışından getirilerek karşılanabilir.', ['Kısa dönem', 'Orta dönem', 'Uzun dönem'], '/kiralik/', 'Modellere bakın'],
+  ['ara', 'Yerinde makine tespiti', 'İşinize uygun makineyi kendiniz seçin veya uzmanımızın sahada belirlemesini isteyin.', ['Saha keşfi', 'Model seçimi'], '/teklif/', 'Keşif isteyin'],
+  ['servis', 'Servis ve bakım desteği', 'Kiralama süresince eğitimli teknisyen kadrosu ve geniş yedek parça stoğuyla servis, bakım ve danışmanlık.', ['Teknisyen', 'Yedek parça', 'Danışmanlık'], '/iletisim/', 'Bize ulaşın'],
+  ['egitim', 'Operatör eğitimi', 'Ekibinizin makineyi güvenli kullanması için IPAF dahil eğitim programları.', ['IPAF', 'Operatör eğitimi'], '/egitim/', 'Eğitim programları'],
+];
 ---
 <Sayfa title="Platform Kiralama Hizmetleri: Kısa ve Uzun Dönem | ACR Platform" description="Kısa, orta ve uzun dönem platform kiralama, yerinde makine tespiti, servis ve bakım desteği, operatör eğitimi." izler={[['Hizmetler', '/hizmetler/']]}>
-  <Bas baslik="Kiralama ve saha hizmetleri" dekupe="arazi-makasli" alt="Kiralık arazi tipi makaslı platform"><p class="alt">Makineyi göndermekle iş bitmez; seçimden iadeye kadar yanınızdayız.</p>
+  <Bas baslik="Kiralama ve saha hizmetleri" dekupe="arazi-makasli" alt="Kiralık arazi tipi makaslı platform">
+    <p class="alt">Makineyi göndermekle iş bitmez; seçimden iadeye kadar yanınızdayız.</p>
   </Bas>
-  <div class="wrap sec iki" style="padding-top:0">
-    <ul class="satirlar">
-      <li><h2 style="font-size:1.3rem">Platform kiralama</h2><p>Her modeli kısa, orta veya uzun dönem kiralayabilirsiniz. Uzun dönem projelerde farklı model ihtiyacınız yurt dışından getirilerek karşılanabilir.</p></li>
-      <li><h2 style="font-size:1.3rem">Yerinde makine tespiti</h2><p>İşinize uygun makineyi kendiniz seçin veya uzmanımızın sahada belirlemesini isteyin.</p></li>
-      <li><h2 style="font-size:1.3rem">Servis ve bakım desteği</h2><p>Kiralama süresince eğitimli teknisyen kadrosu ve geniş yedek parça stoğuyla servis, bakım ve danışmanlık.</p></li>
-      <li><h2 style="font-size:1.3rem">Operatör eğitimi</h2><p>Ekibinizin makineyi güvenli kullanması için <a href="/egitim/">eğitim programları</a>.</p></li>
-    </ul>
-    <Image src={saha} alt="Şantiyede çalışan kiralık eklemli platform" widths={[480, 918]} sizes="(max-width:860px) 100vw, 600px" loading="eager" />
+  <div class="wrap hizmetler">
+    {hizmetler.map(([ikon, ad, metin, etiketler, url, git], i) => (
+      <article class="hizmet">
+        <span class="no" aria-hidden="true">0{i + 1}</span>
+        <span class="simge"><Ikon ad={ikon} /></span>
+        <h2>{ad}</h2>
+        <p>{metin}</p>
+        <ul class="hap">{etiketler.map((e) => <li>{e}</li>)}</ul>
+        <a class="devam" href={url}>{git} →</a>
+      </article>
+    ))}
   </div>
+  <section class="sec">
+    <div class="wrap">
+      <figure class="genis">
+        <Image src={saha} alt="Şantiyede çalışan kiralık eklemli platform" widths={[480, 918]} sizes="(max-width:1280px) 100vw, 1240px" />
+        <figcaption class="koyu">
+          <h2>Seçimden iadeye üç adım</h2>
+          <ol>
+            <li><b>Listenizi oluşturun.</b> Modeli veya yalnız yüksekliği ve işi yazın.</li>
+            <li><b>Teklifinizi alın.</b> Uzmanımız makineyi doğrular, süre ve nakliyeyi içeren teklifi iletir.</li>
+            <li><b>Makine sahada.</b> Kiralama boyunca servis ve danışmanlık sürer.</li>
+          </ol>
+          <a class="btn amber" href="/teklif/">Teklif iste</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="sec beyaz">
+    <div class="wrap"><h2 style="margin-bottom:28px">Kiralayabileceğiniz makineler</h2><Tipler /></div>
+  </section>
   <Cagri />
 </Sayfa>

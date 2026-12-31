@@ -1,0 +1,13 @@
+---
+// Makine tiplerine kısa yollar (küçük dekupeli kartlar).
+import Dekupe from './Dekupe.astro';
+import { KATEGORILER } from '../data/kategoriler.js';
+---
+<div class="tipler">
+  {KATEGORILER.map((k) => (
+    <a class="tip" href={`/kiralik/${k.slug}/`}>
+      <Dekupe ad={k.slug} sizes="90px" />
+      <span><b>{k.baslik}</b><small>{k.kisa}</small></span>
+    </a>
+  ))}
+</div>

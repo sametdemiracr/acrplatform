@@ -1,12 +1,36 @@
 ---
-import Bas from '../../components/Bas.astro';
+import { Image } from 'astro:assets';
 import Sayfa from '../../layouts/Sayfa.astro';
+import Bas from '../../components/Bas.astro';
 import Cagri from '../../components/Cagri.astro';
+import Ikon from '../../components/Ikon.astro';
+import filo from '../../assets/foto/tesis.jpg';
 import { BOLGELER } from '../../data/bolgeler.js';
+import { SUBELER, telLink } from '../../data/site.js';
 ---
 <Sayfa title="Platform Kiralama Bölgeleri: İstanbul, Ankara, İzmir, Bursa, Adana | ACR Platform" description="İstanbul Anadolu ve Avrupa, Ankara, İzmir, Bursa ve Adana makine parklarından Türkiye geneli kiralık platform." izler={[['Bölgeler', '/bolgeler/']]}>
-  <Bas baslik="Hizmet bölgeleri" dekupe="arazi-makasli" alt="Kiralık arazi tipi makaslı platform"><p class="alt">Beş ildeki makine parkımızdan Türkiye’nin her yerine kiralık platform gönderiyoruz.</p>
+  <Bas baslik="Hizmet bölgeleri" dekupe="arazi-makasli" alt="Kiralık arazi tipi makaslı platform">
+    <p class="alt">Beş ildeki makine parkımızdan Türkiye’nin her yerine kiralık platform gönderiyoruz.</p>
   </Bas>
-  <div class="wrap sec kutular" style="padding-top:0">{BOLGELER.map((b) => <a class="kutu" href={`/bolgeler/${b.slug}/`}><h2 style="font-size:1.4rem">{b.ad} platform kiralama</h2><p class="alt">{b.giris}</p></a>)}</div>
+  <div class="wrap sec iller" style="padding-top:0">
+    {BOLGELER.map((b, i) => {
+      const s = SUBELER.filter((x) => x.slug === b.slug);
+      return (
+        <article class:list={['il', { ana: i === 0, koyu: i === 0 }]}>
+          {i === 0 && <Image src={filo} alt="Rent Rise Tuzla tesisi" widths={[480, 800, 1100]} sizes="(max-width:900px) 100vw, 600px" />}
+          <div class="ic">
+            <span class="rozet"><Ikon ad="konum" /> {s.length > 1 ? `${s.length} makine parkı` : s[0].adres.split(', ').pop()}</span>
+            <h2><a href={`/bolgeler/${b.slug}/`}>{b.ad}<span class="gizli"> platform kiralama</span></a></h2>
+            <p>{b.giris}</p>
+            <ul class="hap">{b.cevre.slice(0, i === 0 ? 4 : 3).map((c) => <li>{c}</li>)}</ul>
+            <div class="son">
+              <span>{s.map((x) => <a class="tel" href={telLink(x.tel)}><Ikon ad="tel" /> {x.tel}</a>)}</span>
+              <span class="git" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
   <Cagri />
 </Sayfa>

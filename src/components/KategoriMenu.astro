@@ -1,0 +1,15 @@
+---
+// Kategoriler arası geçiş menüsü.
+import Dekupe from './Dekupe.astro';
+import { KATEGORILER } from '../data/kategoriler.js';
+import { URUNLER } from '../data/urunler.js';
+const { secili } = Astro.props;
+---
+<nav class="kmenu" aria-label="Makine tipleri">
+  <a href="/kiralik/" aria-current={secili ? undefined : 'page'}><span class="hepsi" aria-hidden="true">▦</span><span>Tüm makineler</span><small>{URUNLER.length}</small></a>
+  {KATEGORILER.map((k) => (
+    <a href={`/kiralik/${k.slug}/`} aria-current={secili === k.slug ? 'page' : undefined}>
+      <Dekupe ad={k.slug} sizes="40px" /><span>{k.ad}</span><small>{URUNLER.filter((u) => u.kategori === k.slug).length}</small>
+    </a>
+  ))}
+</nav>

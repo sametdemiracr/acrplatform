@@ -1,26 +1,34 @@
 ---
 import Bas from '../components/Bas.astro';
 import Sayfa from '../layouts/Sayfa.astro';
-import { URUNLER, urunUrl } from '../data/urunler.js';
+import { getImage } from 'astro:assets';
+import Ikon from '../components/Ikon.astro';
+import { URUNLER, urunUrl, gorsel } from '../data/urunler.js';
 import { BOLGELER } from '../data/bolgeler.js';
 import { SITE } from '../data/site.js';
-const veri = Object.fromEntries(URUNLER.map((u) => [u.slug, [u.ad, u.h, urunUrl(u)]]));
+const veri = Object.fromEntries(await Promise.all(URUNLER.map(async (u) => [u.slug, [u.ad, u.h, urunUrl(u), (await getImage({ src: gorsel(u.gorseller[0]), width: 128, height: 128, fit: 'cover', format: 'webp' })).src]])));
 ---
 <Sayfa title="Platform Kiralama Teklifi Al | ACR Platform" description="Kiralık platform listenizi, ilinizi ve tarihlerinizi gönderin; size uygun makine için teklif hazırlayalım." izler={[['Teklif al', '/teklif/']]}>
   <Bas baslik="Kiralama teklifi" dekupe="eklemli-platform" alt="Eklemli platform"><p class="alt">Formu gönderebilir ya da aynı bilgileri tek dokunuşla WhatsApp’tan iletebilirsiniz.</p>
   </Bas>
-  <div class="wrap sec iki" style="padding-top:0">
-    <div>
-      <h2 style="font-size:1.4rem">Listeniz</h2>
-      <ul class="satirlar" data-liste></ul>
-      <p data-bos>Listeniz boş. Sorun değil, ihtiyacınızı aşağıdaki açıklamaya yazın ya da <a href="/kiralik/">makinelere göz atın</a>.</p>
-    </div>
+  <div class="wrap sec teklif" style="padding-top:0">
+    <aside class="koyu">
+      <h2>Listeniz</h2>
+      <ul class="secilen" data-liste></ul>
+      <div data-bos class="bos"><p class="alt">Listeniz boş. Sorun değil, ihtiyacınızı açıklama alanına yazın.</p><a class="btn" href="/kiralik/">Makinelere göz atın</a></div>
+      <div class="ara">
+        <p class="alt">Telefonla sormak isterseniz</p>
+        <a class="numara" href={`tel:${SITE.telHref}`}><Ikon ad="tel" /> {SITE.tel}</a>
+      </div>
+    </aside>
     <form class="form" action="/form.php" method="post" data-form>
       <input type="hidden" name="makineler" />
+      <h2 class="tam grup"><i>1</i> İletişim bilgileriniz</h2>
       <label>Ad soyad<input name="ad" required autocomplete="name" /></label>
       <label>Firma<input name="firma" autocomplete="organization" /></label>
       <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" /></label>
       <label>E-posta<input name="eposta" type="email" autocomplete="email" /></label>
+      <h2 class="tam grup"><i>2</i> İş ve tarih</h2>
       <label>İl / ilçe<input name="il" list="iller" required /><datalist id="iller">{BOLGELER.map((b) => <option value={b.ad} />)}</datalist></label>
       <label>Operatör<select name="operator"><option>İstemiyorum</option><option>Operatörlü istiyorum</option><option>Eğitim istiyorum</option></select></label>
       <label>Başlangıç tarihi<input name="baslangic" type="date" /></label>
@@ -47,10 +55,13 @@ const veri = Object.fromEntries(URUNLER.map((u) => [u.slug, [u.ad, u.h, urunUrl(
   const ciz = () => {
     liste.replaceChildren(...secili().map((s: string) => {
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('button');
-      a.href = veri[s][2]; a.textContent = `${veri[s][0]} (${veri[s][1]} m)`;
-      b.type = 'button'; b.className = 'btn'; b.textContent = 'Çıkar'; b.style.cssText = 'float:right;min-height:36px;padding:0 12px';
+      const img = new Image(64, 64), ad = document.createElement('b'), y = document.createElement('small');
+      img.src = veri[s][3]; img.alt = '';
+      ad.textContent = veri[s][0]; y.textContent = `${veri[s][1].toLocaleString('tr-TR')} m çalışma yüksekliği`;
+      a.href = veri[s][2]; a.append(ad, y);
+      b.type = 'button'; b.textContent = '✕'; b.setAttribute('aria-label', `${veri[s][0]} listeden çıkar`);
       b.onclick = () => { yaz(oku().filter((x: string) => x !== s)); ciz(); };
-      li.append(b, a); return li;
+      li.append(img, a, b); return li;
     }));
     (document.querySelector('[data-bos]') as HTMLElement).hidden = secili().length > 0;
     (form.elements.namedItem('makineler') as HTMLInputElement).value = secili().map((s: string) => veri[s][0]).join(', ');
